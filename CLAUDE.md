@@ -4,7 +4,7 @@ Ce fichier guide Claude Code sur ce dépôt. C'est une ébauche : à enrichir au
 
 ## Le projet
 - **LG Advisory** (Laurent Gayet Advisory) : cabinet de conseil patrimonial et fiscal indépendant
-  fondé en 2026 par Laurent Gayet (docteur en droit, ancien inspecteur des impôts, avocat fiscaliste,
+  fondé en 2026 par Laurent Gayet (docteur en droit, ancien inspecteur des finances publiques, avocat fiscaliste,
   ancien Deputy CEO d'AXA Wealth Europe).
 - Expertises : fiscalité et droit du patrimoine, transmission, assurance-vie FR/LU, mobilité internationale.
 - Public : familles, dirigeants, professionnels du patrimoine. Ton sobre, précis, haut de gamme, sans jargon marketing.
@@ -28,7 +28,7 @@ Ce fichier guide Claude Code sur ce dépôt. C'est une ébauche : à enrichir au
   `verify` pour ce qui reste à vérifier, puis le texte en HTML), gabarit = `articles/_outils/modele.html`,
   génération = `node articles/_outils/construire.mjs` (régénère les pages et les entrées `<!-- archive:… -->` de `publications.html`, et le bloc `<!-- articles -->` de `sitemap.xml`).
   `"masque": true` dans les métadonnées met un article de côté (ni page ni entrée) : c'est le cas de « Paquet fiscal » (2007),
-  signé par C. Bellivier et C. Gomez, en attente de la réponse de Laurent Gayet.
+  signé par C. Bellivier et C. Gomez, en attente de la réponse de Laurent Gayet ; et « L’assurance vie luxembourgeoise confirme sa solidité » (Gestion de Fortune, 2021), article de P. Besses-Boumard citant Laurent Gayet, non retranscrit.
   Mise en page des articles (`mainEssai` dans le générateur, styles `.essai` du gabarit) : bande verte réduite au fil d’Ariane,
   en-tête d’article (rubrique, titre, fonction, fiche auteur/revue/date/numéro/lecture) juste au-dessus du texte, fac-similé
   aligné sur le titre, avertissement en fin de texte, cartes « Article précédent / suivant ». `"essai": false` dans une source
@@ -41,7 +41,8 @@ Ce fichier guide Claude Code sur ce dépôt. C'est une ébauche : à enrichir au
 - `LG article scan/` : PDF scannés d'origine (non publiés), renommés `AAAA-revue-sujet[-n].pdf` ; `_correspondance.tsv` garde les noms d'origine.
   Ajouter un article : scanner, renommer, exporter les JPEG, écrire la source, lancer le script.
 - `test.html` : page de travail (non publiée, dans `.assetsignore`) comparant 6 pistes d'encadrés pour la liste des publications.
-- `portrait.jpg` : photo de Laurent Gayet (carrée, 1149 px), utilisée dans le hero et la signature du Parcours.
+- `portrait.jpg` : photo de Laurent Gayet (paysage 1772×1182, remplacée le 29/11/2026), recadrée en 4:5 dans le hero (`object-position: 57% 50%`)
+  et utilisée pour `og:image` ; `portrait-vignette.jpg` (168 px, recadrée sur le visage) pour la signature du Parcours.
 - `contact.html` (ex-`rendez-vous.html`) : page « Contact » (bouton du menu ; les boutons de l'accueil gardent « Prendre rendez-vous ») (en-tête vert, formulaire de demande dans une carte blanche,
   colonne « Comment se déroule le premier échange » + carte coordonnées). Page plus large que les autres :
   en-tête, contenu et footer utilisent `.wrap-wide` (`--wrap-wide` 86rem au lieu de 74rem). Tous les liens vers le formulaire
@@ -60,6 +61,17 @@ Ce fichier guide Claude Code sur ce dépôt. C'est une ébauche : à enrichir au
 - `logos/` : pistes de monogramme LG (SVG laiton et vert + `planche.html` de comparaison), non publié
   (listé dans `.assetsignore`). Aucune piste choisie pour l'instant ; le site utilise toujours le carré `.brand-mark`.
 - `motifs/planche.html` : 9 pistes de motif de fond pour le hero (alternatives à la rosace), non publié (listé dans `.assetsignore`). Aucune décision.
+- `pistes/` : 2 pistes de refonte du design de l'accueil (11/11/2026), non publiées (listé dans `.assetsignore`), qui ne gardent
+  de l'identité actuelle que le vert `#1F3A32` et les textes. `pistes/index.html` = planche de comparaison ;
+  `pistes/a/` « Éditoriale claire » (fond papier, serif Newsreader, filets, pas de laiton) ; `pistes/b/` « Aplats contemporains »
+  (page crème, panneaux verts arrondis, Bricolage Grotesque, accent terre cuite). Polices dans `pistes/fonts/` (auto-hébergées).
+  Le client a écarté A (moins claire que l'actuel) et B (trop loin du style souhaité) : il tient au style actuel (vert, laiton, Caslon).
+  D'où `pistes/c/` « Actuel, abouti » (copie de `index.html` avec corrections : Caslon Text romain pour les petits titres,
+  Démarche en panneau blanc à trois colonnes, sur-titres de `.section-head` qui n'héritent plus du paragraphe, `--brass-strong` assombri,
+  survol des cartes rétabli, colonne Parcours collante) et `pistes/d/` « Les deux côtés » (page coupée vert / ivoire, phrases qui se
+  rejoignent sur la couture, frise de carrière horizontale ; mêmes polices et couleurs que l'actuel).
+  **Décision du 29/11/2026 : piste C retenue et appliquée à `index.html`** (D, A et B restent comme archives). Les autres pages
+  n'ont pas encore reçu les corrections communes de C (`--brass-strong` assombri, Caslon Text romain pour les petits titres).
 - Pas de build, pas de dépendances, pas de tests. Aperçu local : ouvrir le fichier dans un navigateur ;
   pour tester le formulaire : `.dev.vars` + `npx wrangler dev` (voir `DEPLOIEMENT.md`).
 
@@ -68,7 +80,7 @@ Ce fichier guide Claude Code sur ce dépôt. C'est une ébauche : à enrichir au
   header, hero, citation, contact ; `--deepest` : footer) alternées avec des sections ivoire (`--ivory`)
   et sable (`--sand`), accents laiton (`--brass`, `--brass-light` sur fond vert). Le vert est apprécié
   du client (« finance premium ») : le garder dominant.
-- Typo : `--serif` Libre Caslon Display (titres), `--serif-italic` Libre Caslon Text italique pour les
+- Typo : `--serif` Libre Caslon Display (grands titres), `--serif-text` Libre Caslon Text romain (petits titres, accueil), `--serif-italic` Libre Caslon Text italique pour les
   mots mis en valeur via `<em>` dans les titres, `--sans` Figtree (texte).
 - Composants récurrents : `.eyebrow` (sur-titre laiton avec filet), cartes blanches à bordure fine qui se
   soulèvent au survol, `.btn-brass` / `.btn-ghost` (fond vert) / `.btn-dark` (fond clair), icônes SVG
@@ -98,7 +110,7 @@ Ce fichier guide Claude Code sur ce dépôt. C'est une ébauche : à enrichir au
 - **Article de revue archivé** (texte + fac-similé) : voir `articles/` ci-dessus ; le script met à jour la liste, le compteur et le sitemap.
 - **Publication externe** (tribune, entretien, vidéo…) : dans `publications.html`, copier un `<li class="pub">` sans commentaire
   `archive` dans le bon `.year-group` (créer le groupe si l'année est nouvelle, ordre décroissant), puis relancer le script pour le compteur.
-- Puis mettre à jour le chiffre des chiffres clés de `index.html` (33 au 31/10/2026) et l'intro « Plus de trente… », et la liste
+- Puis mettre à jour le chiffre des chiffres clés de `index.html` (42 au 10/11/2026) et l’intro « Plus de quarante… », et la liste
   `.articles` de l'accueil si la publication fait partie des 3 plus récentes.
 
 ## Règles de contenu
@@ -111,6 +123,8 @@ Ce fichier guide Claude Code sur ce dépôt. C'est une ébauche : à enrichir au
   dans les accroches (titre, sur-titre, `brand-tag`, footer, balises meta). Les pages légales et avertissements gardent leur vocabulaire réglementaire.
 
 ## À faire / éléments en attente
+- **Points à vérifier ou à faire trancher par le client : `A-VERIFIER.md`** (non publié). Le tenir à jour à chaque ajout
+  d’article (champ `verify`, `[À compléter]`, article masqué) et cocher ce qui est réglé.
 - Compléter tous les `[À compléter]` des pages légales (`grep -n "class=\"todo\"" *.html`) : forme juridique,
   SIREN, siège, ORIAS, statut CIF et association AMF, RC pro, médiateur, hébergeur, photographe, date de mise en ligne.
   **Aucune mise en ligne tant qu'il en reste.** Reporter aussi les mentions réglementaires dans le footer (bloc commenté).

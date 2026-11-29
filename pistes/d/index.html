@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Piste de design D « Les deux côtés » : maquette de travail, non publiée (voir .assetsignore) -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>LG Advisory | Laurent Gayet, stratégie patrimoniale et fiscale</title>
+  <meta name="description" content="LG Advisory, cabinet de stratégie patrimoniale fondé par Laurent Gayet, docteur en droit, ancien inspecteur des finances publiques et ancien Deputy CEO d'AXA Wealth Europe. Fiscalité, transmission, assurance-vie et mobilité internationale.">
+  <meta name="theme-color" content="#1F3A32">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='32' height='64' fill='%231F3A32'/%3E%3Crect x='32' width='32' height='64' fill='%23F7F5EF'/%3E%3Ctext x='17' y='43' font-family='Georgia,serif' font-size='30' fill='%23F7F5EF' text-anchor='middle'%3EL%3C/text%3E%3Ctext x='47' y='43' font-family='Georgia,serif' font-size='30' fill='%231F3A32' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="../../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+    /* ---------- Polices (hébergées sur le site : aucun appel tiers) ---------- */
+    @font-face {
+      font-family: "Libre Caslon Display";
+      src: url("../../fonts/libre-caslon-display.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Libre Caslon Text";
+      src: url("../fonts/libre-caslon-text.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Libre Caslon Text";
+      src: url("../../fonts/libre-caslon-text-italic.woff2") format("woff2");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Figtree";
+      src: url("../../fonts/figtree.woff2") format("woff2");
+      font-weight: 300 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ---------- Tokens ---------- */
+    /* Piste D « Les deux côtés » : la page est coupée par une couture verticale, vert d'un côté,
+       ivoire de l'autre. Les phrases se rejoignent sur la couture, qui se déplace d'une section à l'autre.
+       Sur mobile, les deux côtés s'empilent en bandes. */
+    :root {
+      --deep: #1F3A32;
+      --deeper: #152A23;
+      --deepest: #0F1F1A;
+      --ivory: #F7F5EF;
+      --sand: #EDE8DD;
+      --card: #FFFFFF;
+      --ink: #1F3A32;
+      --ink-soft: #55655D;
+      --brass: #B08D57;
+      --brass-strong: #7A5C28;
+      --brass-light: #D4B886;
+      --rule: #D9D1C1;
+      --on-deep: #F1EEE6;
+      --on-deep-soft: #B5C2BA;
+      --rule-deep: rgba(212, 184, 134, .26);
+
+      --display: "Libre Caslon Display", "Baskerville", "Georgia", serif;
+      --serif-text: "Libre Caslon Text", "Baskerville", "Georgia", serif;
+      --sans: "Figtree", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+      --wrap: 82rem;
+      --gutter: clamp(1.25rem, 5vw, 3rem);
+      --edge: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+      --seam: clamp(1.25rem, 2.6vw, 2.75rem);      /* marge de part et d'autre de la couture */
+      --seam-wide: clamp(2rem, 4.5vw, 4.5rem);
+      --section: clamp(4.5rem, 9vw, 7.5rem);
+      --shadow: 0 1px 2px rgba(15, 31, 26, .05), 0 22px 50px -20px rgba(15, 31, 26, .35);
+      --ease: cubic-bezier(.22, .61, .36, 1);
+      color-scheme: light;
+    }
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    p { margin: 0; text-wrap: pretty; }
+    :focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 1rem;
+      background: var(--brass-light);
+      color: var(--deepest);
+      padding: .5rem 1rem;
+      z-index: 100;
+    }
+    .skip:focus { left: 1rem; }
+
+    h1, h2, h3 {
+      font-family: var(--display);
+      font-weight: 400;
+      letter-spacing: -0.012em;
+      margin: 0;
+      text-wrap: balance;
+    }
+    h2 {
+      font-size: clamp(2.1rem, 3.7vw, 3.1rem);
+      line-height: 1.08;
+    }
+    h1 em, h2 em, blockquote em {
+      font-family: var(--serif-text);
+      font-style: italic;
+      font-size: .8em; /* Caslon Text a une hauteur d'x plus grande que Caslon Display */
+      letter-spacing: -0.02em;
+      color: var(--brass-strong);
+    }
+    .on-deep h2 em { color: var(--brass-light); }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--brass-strong);
+      margin-bottom: 1.25rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 2.5rem;
+      height: 1px;
+      background: currentColor;
+      flex: none;
+    }
+    .on-deep .eyebrow, .eyebrow.on-deep { color: var(--brass-light); }
+
+    /* ---------- Boutons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font: 500 1rem var(--sans);
+      text-decoration: none;
+      padding: .95rem 1.6rem;
+      border-radius: 2px;
+      border: 1px solid transparent;
+      transition: background-color .25s, color .25s, border-color .25s;
+    }
+    .btn svg { width: 1rem; height: 1rem; flex: none; transition: transform .25s var(--ease); }
+    .btn:hover svg { transform: translateX(3px); }
+    .btn-dark { background: var(--deep); border-color: var(--deep); color: var(--on-deep); }
+    .btn-dark:hover { background: var(--brass-strong); border-color: var(--brass-strong); }
+    .btn-ghost { color: var(--on-deep); border-color: rgba(241, 238, 230, .38); }
+    .btn-ghost:hover { border-color: var(--brass-light); color: var(--brass-light); }
+
+    /* Fond vert qui déborde jusqu'aux bords de l'écran (bandes empilées sur mobile) */
+    @media (max-width: 900px) {
+      .bleed-deep {
+        background: var(--deep);
+        box-shadow: 0 0 0 100vmax var(--deep);
+        clip-path: inset(0 -100vmax);
+        color: var(--on-deep);
+      }
+    }
+
+    /* ---------- En-tête : coupé en deux, comme la page ---------- */
+    .site-header {
+      position: relative;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      height: 5rem;
+      padding: env(safe-area-inset-top, 0px) var(--edge) 0;
+      background: linear-gradient(90deg, var(--deep) 50%, var(--ivory) 50%);
+    }
+    .brand {
+      justify-self: start;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      text-decoration: none;
+      color: var(--on-deep);
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      border: 1px solid var(--brass-light);
+      color: var(--brass-light);
+      font-family: var(--display);
+      font-size: 1.2rem;
+      line-height: 1;
+      letter-spacing: -.5px;
+      padding-top: .15rem;
+    }
+    .brand-text { display: grid; line-height: 1.15; }
+    .brand-name { font-family: var(--serif-text); font-size: 1.1rem; }
+    .brand-tag {
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--on-deep-soft);
+    }
+    .nav { justify-self: end; }
+    .nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 2.1rem;
+    }
+    .nav a {
+      text-decoration: none;
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--ink);
+      padding: .35rem 0;
+      background: linear-gradient(var(--brass), var(--brass)) 0 100% / 0 1px no-repeat;
+      transition: background-size .3s var(--ease);
+    }
+    .nav a:hover { background-size: 100% 1px; }
+    .nav .nav-cta {
+      background: var(--deep);
+      color: var(--on-deep);
+      padding: .6rem 1.15rem;
+      border-radius: 2px;
+      transition: background-color .2s;
+    }
+    .nav .nav-cta:hover { background: var(--brass-strong); }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--rule-deep);
+      border-radius: 2px;
+      color: var(--on-deep);
+      font: 500 .95rem var(--sans);
+      padding: .5rem .9rem;
+      cursor: pointer;
+    }
+    @media (max-width: 900px) {
+      .site-header {
+        display: flex;
+        justify-content: space-between;
+        padding-inline: var(--gutter);
+        background: var(--deep);
+      }
+      .menu-toggle { display: block; }
+      .nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--deeper);
+        border-top: 1px solid var(--rule-deep);
+        box-shadow: 0 20px 30px -15px rgba(0, 0, 0, .5);
+        display: none;
+      }
+      .nav.open { display: block; }
+      .nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: .5rem var(--gutter) 1.5rem;
+      }
+      .nav li a {
+        display: block;
+        padding: .95rem 0;
+        border-bottom: 1px solid var(--rule-deep);
+        font-size: 1.05rem;
+        color: var(--on-deep);
+        background: none;
+      }
+      .nav li:last-child a {
+        margin-top: 1.25rem;
+        text-align: center;
+        border-bottom: 0;
+        background: var(--brass-light);
+        color: var(--deepest);
+      }
+    }
+    @media (max-width: 420px) {
+      .brand-tag { display: none; }
+    }
+
+    /* ---------- Hero : les deux moitiés de la phrase, de part et d'autre du portrait ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) min(21rem, 25vw) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr auto;
+      column-gap: var(--seam);
+      align-items: start;
+      padding: clamp(2.5rem, 5vw, 4.5rem) var(--edge) clamp(4rem, 7vw, 6rem);
+      background: linear-gradient(90deg, var(--deep) 50%, var(--ivory) 50%);
+    }
+    .hero h1 { display: contents; }
+    .hero .eyebrow {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: end;
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+    .h1-a, .h1-b {
+      grid-row: 2;
+      font-size: clamp(2.3rem, 4.2vw, 4rem);
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+    .h1-a { grid-column: 1; text-align: right; color: var(--on-deep); }
+    .h1-b { grid-column: 3; grid-row: 2 / span 2; }
+    .portrait {
+      grid-column: 2;
+      grid-row: 1 / span 4;
+      align-self: center;
+      position: relative;
+      margin: 0 0 1.5rem;
+    }
+    .portrait img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 50% 20%;
+      box-shadow: var(--shadow);
+    }
+    .portrait figcaption {
+      position: absolute;
+      left: 50%;
+      bottom: -1.5rem;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 112%;
+      background: var(--card);
+      border-top: 2px solid var(--brass);
+      box-shadow: var(--shadow);
+      padding: .7rem 1.15rem .75rem;
+      text-align: center;
+      font-size: .825rem;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+    .portrait figcaption strong {
+      display: block;
+      font-family: var(--serif-text);
+      font-weight: 400;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+    /* Côté vert : la rigueur et le parcours. Côté ivoire : la vision et le rendez-vous. */
+    .hero-lead {
+      grid-column: 1;
+      grid-row: 3 / span 2;
+      justify-self: end;
+      margin-top: 1.75rem;
+      max-width: 28rem;
+      color: var(--on-deep-soft);
+    }
+    .hero-actions {
+      grid-column: 3;
+      grid-row: 4;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .9rem;
+      margin-top: 2.25rem;
+    }
+    .btn-line { color: var(--ink); border-color: var(--rule); }
+    .btn-line:hover { color: var(--brass-strong); border-color: var(--brass-strong); }
+    @media (max-width: 900px) {
+      .hero {
+        display: block;
+        padding: 0 var(--gutter) 3.5rem;
+        background: var(--ivory);
+      }
+      .hero h1 { display: block; }
+      .hero .eyebrow {
+        justify-self: stretch;
+        flex-direction: row;
+        text-align: left;
+        margin: 0;
+        padding: 1.75rem 0 1.25rem;
+      }
+      .h1-a, .h1-b { display: block; text-align: left; font-size: clamp(2.3rem, 9.5vw, 3.4rem); }
+      .h1-a { margin-top: -1px; padding-bottom: 1.6rem; } /* -1px : pas de liseré entre deux bandes vertes */
+      .h1-b { padding-top: 1.5rem; }
+      .portrait { max-width: 19rem; margin: 2.25rem 0 3.5rem; }
+      .hero-lead { justify-self: stretch; margin-top: 1.5rem; max-width: 36rem; color: var(--ink-soft); }
+      .hero-actions { margin-top: 2rem; }
+    }
+
+    /* ---------- Chiffres clés : deux côté vert, deux côté ivoire ---------- */
+    .stats {
+      list-style: none;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: calc(var(--seam) * 2);
+      padding: 0 var(--edge) clamp(3rem, 5vw, 4.5rem);
+      background: linear-gradient(90deg, var(--deep) 50%, var(--ivory) 50%);
+    }
+    .stats li {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+    .stat-value {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(3.4rem, 6.4vw, 5.75rem);
+      line-height: .95;
+      letter-spacing: -0.02em;
+      margin-bottom: .9rem;
+    }
+    .stat-value small {
+      font-family: var(--serif-text);
+      font-style: italic;
+      font-size: .3em;
+      letter-spacing: 0;
+      margin-left: .3rem;
+      color: var(--brass-strong);
+    }
+    .stat-label {
+      display: block;
+      font-size: .925rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+      max-width: 16rem;
+    }
+    /* Côté vert : les deux premiers (4 colonnes) ou la colonne de gauche (2 colonnes) */
+    .stats li:nth-child(-n+2) { color: var(--on-deep); border-color: var(--rule-deep); }
+    .stats li:nth-child(-n+2) .stat-label { color: var(--on-deep-soft); }
+    .stats li:nth-child(-n+2) .stat-value small { color: var(--brass-light); }
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        column-gap: calc(var(--gutter) * 2);
+        row-gap: 2rem;
+        padding: 2.5rem var(--gutter) 3rem;
+      }
+      .stats li:nth-child(n) { color: var(--ink); border-color: var(--rule); }
+      .stats li:nth-child(n) .stat-label { color: var(--ink-soft); }
+      .stats li:nth-child(odd) { color: var(--on-deep); border-color: var(--rule-deep); }
+      .stats li:nth-child(odd) .stat-label { color: var(--on-deep-soft); }
+      .stats li:nth-child(odd) .stat-value small { color: var(--brass-light); }
+    }
+
+    .press {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .6rem 2.5rem;
+      padding: 1.6rem var(--edge);
+      background: var(--sand);
+    }
+    .press-label {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--brass-strong);
+    }
+    .press ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem 2.25rem;
+    }
+    .press li {
+      font-family: var(--serif-text);
+      font-style: italic;
+      font-size: 1.15rem;
+      white-space: nowrap;
+    }
+
+    /* ---------- Sections en deux côtés ; la couture se déplace (--split) ---------- */
+    .duo {
+      display: grid;
+      grid-template-columns: var(--split, 50%) minmax(0, 1fr);
+    }
+    .cell { min-width: 0; padding: clamp(3rem, 10vw, 4rem) var(--gutter); }
+    .deep { background: var(--deep); color: var(--on-deep); }
+    .ivory { background: var(--ivory); }
+    .sand { background: var(--sand); }
+    .cell-head p:not(.eyebrow) { margin-top: 1.5rem; max-width: 30rem; color: var(--ink-soft); }
+    .deep.cell-head p:not(.eyebrow) { color: var(--on-deep-soft); }
+    @media (min-width: 901px) {
+      .cell { padding-block: var(--section); }
+      .duo > .cell:first-child { padding-left: var(--edge); padding-right: var(--seam-wide); }
+      .duo > .cell:last-child { padding-right: var(--edge); padding-left: var(--seam-wide); }
+      .duo.flip > .cell:first-child { order: 2; padding-right: var(--edge); padding-left: var(--seam-wide); }
+      .duo.flip > .cell:last-child { order: 1; padding-left: var(--edge); padding-right: var(--seam-wide); }
+      .sticky { position: sticky; top: 3rem; }
+      .cell-bottom { display: flex; flex-direction: column; justify-content: flex-end; }
+    }
+    @media (max-width: 900px) {
+      .duo { grid-template-columns: 1fr; }
+    }
+
+    /* Expertise */
+    .expertise {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: exp;
+    }
+    .expertise li {
+      counter-increment: exp;
+      display: grid;
+      grid-template-columns: 4.75rem minmax(0, 1fr);
+      gap: .5rem 1rem;
+      padding: clamp(1.75rem, 3vw, 2.4rem) 0;
+      border-top: 1px solid var(--rule);
+    }
+    .expertise li:first-child { border-top: 0; padding-top: 0; }
+    .expertise li:last-child { padding-bottom: 0; }
+    .expertise li::before {
+      content: counter(exp, decimal-leading-zero);
+      grid-row: span 2;
+      font-family: var(--display);
+      font-size: 2.6rem;
+      line-height: 1;
+      color: var(--brass);
+    }
+    .expertise h3 {
+      font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+      line-height: 1.1;
+    }
+    .expertise p { color: var(--ink-soft); max-width: 37rem; }
+    @media (max-width: 480px) {
+      .expertise li { grid-template-columns: 3.25rem minmax(0, 1fr); }
+      .expertise li::before { font-size: 2rem; }
+    }
+
+    /* Démarche */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1.5rem, 2.8vw, 2.75rem);
+      counter-reset: step;
+    }
+    .steps li { counter-increment: step; }
+    .steps li::before {
+      content: counter(step);
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(5rem, 9vw, 8rem);
+      line-height: .8;
+      letter-spacing: -0.03em;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--ink);
+    }
+    .step-tag {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--brass-strong);
+      margin-bottom: .45rem;
+    }
+    .steps h3 {
+      font-family: var(--serif-text);
+      font-size: 1.3rem;
+      line-height: 1.25;
+      letter-spacing: -0.005em;
+      margin-bottom: .6rem;
+    }
+    .steps p { color: var(--ink-soft); font-size: 1rem; }
+    @media (max-width: 1100px) and (min-width: 901px), (max-width: 640px) {
+      .steps { grid-template-columns: 1fr; gap: 2rem; }
+      .steps li {
+        display: grid;
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+        column-gap: 1rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--ink);
+      }
+      .steps li::before {
+        grid-row: span 3;
+        font-size: 4.25rem;
+        line-height: .85;
+        padding: 0;
+        margin: 0;
+        border: 0;
+      }
+    }
+
+    /* Parcours */
+    .parcours-lead {
+      margin-top: 1.75rem;
+      font-family: var(--serif-text);
+      font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+      line-height: 1.5;
+      max-width: 32rem;
+    }
+    .parcours-body { display: grid; gap: 1.15rem; max-width: 36rem; color: var(--ink-soft); }
+    .signature {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--rule);
+      max-width: 36rem;
+    }
+    .signature img {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 25%;
+    }
+    .signature strong {
+      display: block;
+      font-family: var(--serif-text);
+      font-weight: 400;
+      font-size: 1.05rem;
+    }
+    .signature span { font-size: .9rem; color: var(--ink-soft); }
+
+    /* Frise de carrière : une bande qui se parcourt à l'horizontale */
+    .rail-band {
+      background: var(--deepest);
+      color: var(--on-deep);
+      padding: clamp(2.5rem, 5vw, 3.75rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+    }
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0 var(--edge);
+      margin-bottom: 2.5rem;
+    }
+    .rail-head h3 {
+      font: 600 .8rem var(--sans);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+    .rail-nav { display: flex; gap: .5rem; }
+    .rail-btn {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      border: 1px solid var(--rule-deep);
+      background: none;
+      color: var(--on-deep);
+      cursor: pointer;
+      transition: background-color .2s, color .2s, border-color .2s;
+    }
+    .rail-btn:hover { background: var(--brass-light); border-color: var(--brass-light); color: var(--deepest); }
+    .rail-btn svg { width: 1rem; height: 1rem; }
+    .rail {
+      list-style: none;
+      margin: 0;
+      padding: 5px var(--edge) 1.25rem;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: var(--edge);
+      scrollbar-width: thin;
+      scrollbar-color: var(--brass) transparent;
+    }
+    .rail li {
+      position: relative;
+      flex: 0 0 clamp(14.5rem, 21vw, 18.5rem);
+      scroll-snap-align: start;
+      padding: 1.6rem 2rem 0 0;
+      border-top: 1px solid var(--rule-deep);
+    }
+    .rail li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--deepest);
+      border: 1px solid var(--brass-light);
+    }
+    .rail li.current::before {
+      background: var(--brass-light);
+      box-shadow: 0 0 0 4px rgba(212, 184, 134, .2);
+    }
+    .rail .years {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(1.9rem, 2.6vw, 2.4rem);
+      line-height: 1;
+      white-space: nowrap;
+      color: var(--brass-light);
+      margin-bottom: 1rem;
+    }
+    .rail .role {
+      display: block;
+      font-family: var(--serif-text);
+      font-size: 1.05rem;
+      line-height: 1.35;
+      margin-bottom: .3rem;
+    }
+    .rail .org { font-size: .9rem; color: var(--on-deep-soft); }
+
+    /* ---------- Miroirs : la phrase traverse la couture (citation, contact) ---------- */
+    .mirror {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      padding: var(--section) var(--edge);
+      background: linear-gradient(90deg, var(--deep) 50%, var(--ivory) 50%);
+    }
+    .mirror blockquote, .mirror blockquote p, .mirror h2 { display: contents; }
+    .m-l {
+      grid-column: 1;
+      padding-right: var(--seam);
+      text-align: right;
+      color: var(--on-deep);
+    }
+    .m-r { grid-column: 2; padding-left: var(--seam); }
+    .mirror .eyebrow { justify-self: end; flex-direction: row-reverse; color: var(--brass-light); }
+    @media (max-width: 900px) {
+      .mirror {
+        display: block;
+        padding: 0 var(--gutter);
+        background: var(--ivory);
+      }
+      .m-l, .m-r { display: block; padding-inline: 0; text-align: left; }
+      .mirror .eyebrow { display: flex; justify-self: stretch; flex-direction: row; margin: 0; padding: 3rem 0 1.25rem; }
+    }
+
+    .q-a, .q-b {
+      font-family: var(--display);
+      font-size: clamp(2rem, 3.8vw, 3.5rem);
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+    .quote footer {
+      margin-top: 1rem;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    @media (max-width: 900px) {
+      .q-a { padding: 3rem 0 1.75rem; }
+      .q-b { padding-top: 1.5rem; }
+      .quote footer { padding-bottom: 3rem; }
+    }
+
+    /* Publications */
+    .pubs { background: var(--sand); padding: var(--section) var(--edge); }
+    .pubs-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem calc(var(--seam) * 2);
+      align-items: end;
+      margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+    }
+    .pubs-head > p { color: var(--ink-soft); max-width: 33rem; }
+    .articles {
+      list-style: none;
+      margin: 0 -1rem;
+      padding: 0;
+      border-top: 1px solid var(--ink);
+    }
+    .articles a {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr) auto;
+      gap: .5rem clamp(1.25rem, 3vw, 3rem);
+      align-items: center;
+      padding: clamp(1.5rem, 2.6vw, 2.1rem) 1rem;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink);
+      transition: background-color .3s, color .3s;
+    }
+    /* Au survol, la ligne passe « de l'autre côté » */
+    .articles a:hover { background: var(--deep); color: var(--on-deep); border-color: var(--deep); }
+    .article-meta { display: grid; font-size: .9rem; line-height: 1.5; }
+    .article-meta span {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--brass-strong);
+    }
+    .articles a:hover .article-meta span { color: var(--brass-light); }
+    .articles h3 { font-size: clamp(1.6rem, 2.7vw, 2.3rem); line-height: 1.12; }
+    .read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .925rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .read-more svg { width: .9rem; height: .9rem; transition: transform .25s var(--ease); }
+    .articles a:hover .read-more svg { transform: translate(2px, -2px); }
+    .articles-more { margin-top: 2.5rem; }
+    @media (max-width: 800px) {
+      .pubs-head { grid-template-columns: 1fr; }
+      .articles a { grid-template-columns: 1fr; }
+      .article-meta { display: flex; align-items: baseline; gap: .9rem; }
+    }
+
+    /* Contact */
+    .contact .eyebrow { grid-row: 1; }
+    .c-a, .c-b {
+      grid-row: 2;
+      font-family: var(--display);
+      font-size: clamp(2.9rem, 6.6vw, 5.75rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .contact-text {
+      grid-row: 3;
+      margin-top: 1.75rem;
+      max-width: 31rem;
+      font-size: 1.1rem;
+      color: var(--ink-soft);
+    }
+    .contact .btn { grid-row: 4; justify-self: start; margin: 2rem 0 0 var(--seam); padding-left: 1.6rem; }
+    .contact-details {
+      grid-row: 3 / span 2;
+      justify-self: end;
+      width: min(100%, 24rem);
+      margin: 1.75rem 0 0;
+    }
+    .contact-details > div { padding: .85rem 0; border-top: 1px solid var(--rule-deep); }
+    .contact-details > div:last-child { border-bottom: 1px solid var(--rule-deep); }
+    .contact-details dt {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--on-deep-soft);
+    }
+    .contact-details dd { margin: 0; font-size: 1.05rem; }
+    .contact-details a {
+      color: var(--on-deep);
+      text-decoration: none;
+      border-bottom: 1px solid var(--brass-light);
+      padding-bottom: 1px;
+      transition: color .2s;
+    }
+    .contact-details a:hover { color: var(--brass-light); }
+    @media (max-width: 900px) {
+      .c-a { margin-top: -1px; padding-bottom: 1.75rem; }
+      .c-b { padding-top: 1.5rem; }
+      .contact .btn { display: inline-flex; justify-self: start; margin: 2rem 0 3rem; padding-inline: 1.6rem; }
+      .contact-details { justify-self: stretch; width: auto; margin: 0; padding: 2.5rem 0 3rem; }
+    }
+
+    /* Pied de page */
+    .site-footer {
+      background: var(--deepest);
+      color: var(--on-deep-soft);
+      font-size: .925rem;
+      padding: clamp(3.5rem, 6vw, 4.5rem) var(--edge) 2.25rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.75rem;
+      border-bottom: 1px solid var(--rule-deep);
+    }
+    .footer-brand p { margin-top: 1.25rem; max-width: 22rem; }
+    .site-footer h2 {
+      font: 600 .8rem var(--sans);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      margin-bottom: 1.1rem;
+    }
+    .site-footer ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: .55rem;
+    }
+    .site-footer a { text-decoration: none; transition: color .2s; }
+    .site-footer a:hover { color: var(--on-deep); }
+    .footer-legal {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem 3rem;
+      font-size: .825rem;
+      color: #8A9A91;
+    }
+    .footer-legal p:last-child { max-width: 46rem; }
+    @media (max-width: 800px) {
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    /* Accès permanent au rendez-vous (l'en-tête ne suit pas le défilement) */
+    .fab {
+      position: fixed;
+      right: clamp(1rem, 3vw, 2rem);
+      bottom: calc(clamp(1rem, 3vw, 2rem) + env(safe-area-inset-bottom, 0px));
+      z-index: 40;
+      background: var(--brass-light);
+      color: var(--deepest);
+      font: 500 .95rem var(--sans);
+      text-decoration: none;
+      padding: .8rem 1.3rem;
+      border-radius: 2px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity .3s, transform .3s var(--ease), visibility .3s, background-color .2s;
+    }
+    .fab.show { opacity: 1; visibility: visible; transform: none; }
+    .fab:hover { background: var(--card); }
+
+    /* ---------- Apparition au défilement ---------- */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .8s var(--ease), transform .8s var(--ease);
+      transition-delay: var(--d, 0s);
+    }
+    .js .reveal.is-in { opacity: 1; transform: none; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+    @keyframes from-left { from { opacity: 0; transform: translateX(-28px); } }
+    @keyframes from-right { from { opacity: 0; transform: translateX(28px); } }
+    .h1-a { animation: from-left 1s var(--ease) both; }
+    .h1-b { animation: from-right 1s var(--ease) both; }
+    .portrait { animation: rise 1s var(--ease) .15s both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .h1-a, .h1-b, .portrait { animation: none; }
+      *, *::before, *::after { transition-duration: 0s !important; }
+    }
+  </style>
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header" id="haut">
+    <a class="brand" href="#haut" aria-label="LG Advisory, retour en haut de page">
+      <span class="brand-mark" aria-hidden="true">LG</span>
+      <span class="brand-text">
+        <span class="brand-name">LG Advisory</span>
+        <span class="brand-tag">Stratégie patrimoniale</span>
+      </span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="../../publications.html">Publications</a></li>
+        <li><a class="nav-cta" href="../../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <p class="eyebrow on-deep bleed-deep">Stratégie patrimoniale et fiscale indépendante</p>
+      <h1><span class="h1-a bleed-deep">La rigueur du fiscaliste,</span> <span class="h1-b">la vision du <em>consultant en stratégie patrimoniale.</em></span></h1>
+      <p class="hero-lead">
+        Ancien inspecteur des finances publiques, avocat fiscaliste, puis directeur juridique
+        et fiscal dans une banque d'assurance et chez AXA, jusqu'au poste d'intrapreneuriat
+        de Deputy CEO d'AXA Wealth Europe&nbsp;: Laurent Gayet met près de
+        quarante ans d'expérience au service de vos décisions patrimoniales, en collaboration
+        technique étroite avec un réseau international de professionnels du droit.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="../../contact.html">
+          Prendre rendez-vous
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+        </a>
+        <a class="btn btn-line" href="#parcours">Découvrir son parcours</a>
+      </div>
+
+      <figure class="portrait">
+        <img src="../../portrait.jpg" alt="Portrait de Laurent Gayet" width="1149" height="1149" fetchpriority="high">
+        <figcaption>
+          <strong>Laurent Gayet</strong>
+          Docteur en droit, fondateur de LG Advisory
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ================= CHIFFRES CLÉS ================= -->
+    <section aria-label="En bref">
+      <ul class="stats">
+        <li>
+          <span class="stat-value">40<small>ans</small></span>
+          <span class="stat-label">d'expérience, de l'administration fiscale à la direction générale</span>
+        </li>
+        <li>
+          <span class="stat-value">3</span>
+          <span class="stat-label">métiers exercés&nbsp;: inspecteur des finances publiques, avocat fiscaliste, dirigeant</span>
+        </li>
+        <li>
+          <span class="stat-value">2</span>
+          <span class="stat-label">places patrimoniales maîtrisées&nbsp;: la France et le Luxembourg</span>
+        </li>
+        <li>
+          <span class="stat-value">42</span>
+          <span class="stat-label">articles, tribunes, entretiens et interventions dans la presse spécialisée</span>
+        </li>
+      </ul>
+
+      <div class="press">
+        <span class="press-label">Ses analyses dans</span>
+        <ul>
+          <li>Décideurs Magazine</li>
+          <li>Gestion de Fortune</li>
+          <li>H24Finance</li>
+          <li>HubFinance</li>
+          <li>Patrimoine24</li>
+          <li>Radio Patrimoine</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= EXPERTISE ================= -->
+    <section class="duo" id="expertise" style="--split: 38%">
+      <div class="cell deep on-deep cell-head">
+        <div class="sticky reveal">
+          <p class="eyebrow">Expertise</p>
+          <h2>Quatre domaines, <em>une seule vision</em> de votre patrimoine</h2>
+          <p>
+            Un patrimoine se structure au croisement du droit, de la fiscalité et de la finance.
+            LG Advisory intervient sur ces trois plans à la fois, pour des familles et des dirigeants.
+            Appui technique et stratégique auprès des courtiers, family offices, agents, professionnels
+            du droit et experts-comptables.
+          </p>
+        </div>
+      </div>
+
+      <div class="cell ivory">
+        <ul class="expertise">
+          <li class="reveal">
+            <h3>Fiscalité et droit du patrimoine</h3>
+            <p>Analyser l'impact fiscal de vos choix avant de les faire, avec le regard de quelqu'un qui a été inspecteur des finances publiques puis avocat fiscaliste.</p>
+          </li>
+          <li class="reveal">
+            <h3>Transmission et succession</h3>
+            <p>Anticiper la transmission entre générations, organiser donations et démembrements, et préserver l'équilibre familial autant que le patrimoine.</p>
+          </li>
+          <li class="reveal">
+            <h3>Assurance-vie française et luxembourgeoise</h3>
+            <p>Choisir et structurer les contrats les plus adaptés, en s'appuyant sur une connaissance de l'intérieur des offres d'assurance-vie haut de gamme, en France comme au Luxembourg.</p>
+          </li>
+          <li class="reveal">
+            <h3>Mobilité internationale</h3>
+            <p>Accompagner les familles dont la vie ou le patrimoine dépasse les frontières&nbsp;: expatriation, retour en France, biens ou héritiers à l'étranger.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= DÉMARCHE ================= -->
+    <section class="duo flip" id="demarche" style="--split: 62%">
+      <div class="cell deep on-deep cell-head">
+        <div class="sticky reveal">
+          <p class="eyebrow">Démarche</p>
+          <h2>Une démarche <em>en trois temps</em></h2>
+          <p>
+            La technique est indispensable, mais l'accompagnement reste une affaire humaine&nbsp;:
+            du temps, de l'écoute et des explications claires à chaque étape.
+          </p>
+        </div>
+      </div>
+
+      <div class="cell sand">
+        <ol class="steps">
+          <li class="reveal">
+            <span class="step-tag">Comprendre</span>
+            <h3>Diagnostic</h3>
+            <p>Un premier échange pour comprendre votre situation familiale, professionnelle et fiscale, puis une analyse complète de votre patrimoine.</p>
+          </li>
+          <li class="reveal" style="--d:.1s">
+            <span class="step-tag">Recommander</span>
+            <h3>Stratégie</h3>
+            <p>Des recommandations écrites et argumentées, avec leurs effets fiscaux chiffrés, leurs limites et les alternatives possibles.</p>
+          </li>
+          <li class="reveal" style="--d:.2s">
+            <span class="step-tag">Accompagner</span>
+            <h3>Coordination et suivi</h3>
+            <p>Un travail en lien avec votre notaire, votre avocat et votre banquier, et des points réguliers pour ajuster la stratégie quand la loi ou votre vie évoluent.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= PARCOURS ================= -->
+    <section id="parcours">
+      <div class="duo">
+        <div class="cell deep on-deep">
+          <div class="reveal">
+            <p class="eyebrow">Parcours</p>
+            <h2>Quarante ans <em>des deux côtés</em> de la fiscalité</h2>
+            <p class="parcours-lead">
+              Docteur en droit, Laurent Gayet a commencé sa carrière au ministère des Finances
+              comme inspecteur des finances publiques.
+            </p>
+          </div>
+        </div>
+
+        <div class="cell ivory cell-bottom">
+          <div class="reveal" style="--d:.1s">
+            <div class="parcours-body">
+              <p>
+                Il a ensuite exercé comme fiscaliste en banque, directeur fiscal, puis avocat chez
+                Landwell (PwC), avant de prendre la direction de l'ingénierie patrimoniale du
+                Crédit Suisse en France.
+              </p>
+              <p>
+                Chez AXA, il a créé et dirigé la direction juridique et fiscale du droit du patrimoine,
+                puis la gestion privée et l'expertise patrimoniale des réseaux AXA France. À Luxembourg,
+                il a ensuite dirigé le wealth management d'AXA Wealth Europe, dont il est devenu Deputy CEO.
+              </p>
+              <p>
+                Il a fondé LG Advisory pour offrir cette expérience directement à ses clients,
+                dans un cadre indépendant.
+              </p>
+            </div>
+            <div class="signature">
+              <img src="../../portrait.jpg" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <strong>Laurent Gayet</strong>
+                <span>Fondateur de LG Advisory</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vérifier les dates, en particulier la fin de la période AXA Wealth Europe -->
+      <div class="rail-band">
+        <div class="rail-head">
+          <h3 id="etapes">Étapes de carrière</h3>
+          <div class="rail-nav">
+            <button class="rail-btn" type="button" data-dir="-1" aria-label="Étapes précédentes">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4"/></svg>
+            </button>
+            <button class="rail-btn" type="button" data-dir="1" aria-label="Étapes suivantes">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+            </button>
+          </div>
+        </div>
+        <ol class="rail" id="rail" tabindex="0" aria-labelledby="etapes">
+          <li class="current">
+            <span class="years">2026</span>
+            <span class="role">Fondateur</span>
+            <span class="org">LG Advisory</span>
+          </li>
+          <li>
+            <span class="years">2015 – 2025</span>
+            <span class="role">Directeur Wealth Management, puis Deputy CEO</span>
+            <span class="org">AXA Wealth Europe, Luxembourg</span>
+          </li>
+          <li>
+            <span class="years">2010 – 2015</span>
+            <span class="role">Directeur AXA Gestion Privée, puis directeur clientèle privée et expertise patrimoniale</span>
+            <span class="org">AXA France</span>
+          </li>
+          <li>
+            <span class="years">2004 – 2010</span>
+            <span class="role">Directeur juridique et fiscal, droit du patrimoine</span>
+            <span class="org">AXA France</span>
+          </li>
+          <li>
+            <span class="years">2002 – 2004</span>
+            <span class="role">Directeur de l'ingénierie patrimoniale</span>
+            <span class="org">Crédit Suisse (France)</span>
+          </li>
+          <li>
+            <span class="years">2000 – 2002</span>
+            <span class="role">Avocat fiscaliste</span>
+            <span class="org">Landwell (PwC)</span>
+          </li>
+          <li>
+            <span class="years">1993 – 1999</span>
+            <span class="role">Directeur fiscal</span>
+            <span class="org">Crédit immobilier de France</span>
+          </li>
+          <li>
+            <span class="years">1990 – 1992</span>
+            <span class="role">Fiscaliste</span>
+            <span class="org">Crédit Commercial de France</span>
+          </li>
+          <li>
+            <span class="years">1985 – 1990</span>
+            <span class="role">Inspecteur des finances publiques</span>
+            <span class="org">Ministère des Finances</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= CITATION ================= -->
+    <section class="mirror quote" aria-label="Citation">
+      <blockquote>
+        <p><span class="m-l q-a bleed-deep">Le gestionnaire de patrimoine est</span> <em class="m-r q-b">un généraliste des spécialités.</em></p>
+        <footer class="m-r">Laurent Gayet, Décideurs Magazine</footer>
+      </blockquote>
+    </section>
+
+    <!-- ================= PUBLICATIONS ================= -->
+    <section class="pubs" id="publications">
+      <div class="pubs-head reveal">
+        <div>
+          <p class="eyebrow">Publications</p>
+          <h2>Publications <em>et interventions</em></h2>
+        </div>
+        <p>
+          Plus de quarante articles, tribunes, entretiens et interventions dans la presse patrimoniale
+          depuis 2006, sur la fiscalité, l'assurance-vie, la transmission et les évolutions du métier.
+        </p>
+      </div>
+
+      <!-- Les trois publications les plus récentes (voir publications.html) -->
+      <ul class="articles">
+        <li class="reveal">
+          <a href="https://www.h24finance.com/news/axa-wealth-europe-le-contrat-d-assurance-vie-luxembourgeois-toujours-en-haut-de-l-affiche.html" target="_blank" rel="noopener">
+            <span class="article-meta"><span>H24Finance</span><time datetime="2025">2025</time></span>
+            <h3>Le contrat d&#x27;assurance-vie luxembourgeois, toujours en haut de l&#x27;affiche</h3>
+            <span class="read-more">Lire l'article <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a href="https://www.hubfinance.com/actualites/interview-avec-laurent-gayet-axa-wealth" target="_blank" rel="noopener">
+            <span class="article-meta"><span>HubFinance</span><time datetime="2025">2025</time></span>
+            <h3>L&#x27;avenir du wealth planning, entre transmission et quête de sens</h3>
+            <span class="read-more">Lire l'entretien <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a href="../../articles/2024-agefi-luxembourg-transhumance.html">
+            <span class="article-meta"><span>AGEFI Luxembourg</span><time datetime="2024-10">2024</time></span>
+            <h3>Gestion de fortune&nbsp;: la transhumance du siècle est en marche</h3>
+            <span class="read-more">Lire la tribune <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="articles-more reveal">
+        <a class="btn btn-dark" href="../../publications.html">
+          Voir toutes les publications
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+        </a>
+      </p>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="mirror contact" id="contact">
+      <p class="eyebrow m-l bleed-deep">Contact</p>
+      <h2><span class="m-l c-a bleed-deep">Parlons de</span> <em class="m-r c-b">votre patrimoine.</em></h2>
+      <p class="m-r contact-text">
+        Un premier échange permet de faire le point sur votre situation et de voir
+        comment LG Advisory peut vous accompagner. Il est sans engagement.
+      </p>
+      <a class="btn btn-dark m-r" href="../../contact.html">
+        Demander un rendez-vous
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+      </a>
+
+      <dl class="contact-details m-l bleed-deep">
+        <div>
+          <dt>E-mail</dt>
+          <dd><a href="mailto:contact@lg-advisory.eu">contact@lg-advisory.eu</a></dd>
+        </div>
+        <!-- Décommenter et compléter si besoin
+        <div>
+          <dt>Téléphone</dt>
+          <dd><a href="tel:+33100000000">01 00 00 00 00</a></dd>
+        </div>
+        -->
+        <div>
+          <dt>Rendez-vous</dt>
+          <dd>En présentiel ou en visioconférence</dd>
+        </div>
+        <div>
+          <dt>Langues</dt>
+          <dd>Français, anglais</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#haut" aria-label="LG Advisory, retour en haut de page">
+          <span class="brand-mark" aria-hidden="true">LG</span>
+          <span class="brand-text">
+            <span class="brand-name">LG Advisory</span>
+            <span class="brand-tag">Stratégie patrimoniale</span>
+          </span>
+        </a>
+        <p>Stratégie patrimoniale et fiscale indépendante, fondée par Laurent Gayet.</p>
+      </div>
+      <nav aria-label="Pied de page">
+        <h2>Navigation</h2>
+        <ul>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#demarche">Démarche</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="../../publications.html">Publications</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:contact@lg-advisory.eu">contact@lg-advisory.eu</a></li>
+          <li><a href="../../contact.html">Formulaire de contact</a></li>
+          <li><a href="../../mentions-legales.html">Mentions légales</a></li>
+          <li><a href="../../confidentialite.html">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>© <span id="year">2026</span> LG Advisory. Tous droits réservés.</p>
+      <p>
+        Les informations présentées sur ce site ont un caractère général et ne constituent
+        pas un conseil personnalisé. Tout investissement comporte des risques, notamment
+        de perte en capital.
+      </p>
+    </div>
+  </footer>
+
+  <a class="fab" id="fab" href="../../contact.html">Prendre rendez-vous</a>
+
+  <script>
+    // Année du copyright
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Menu mobile
+    const toggle = document.querySelector(".menu-toggle");
+    const nav = document.getElementById("nav");
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open);
+      toggle.textContent = open ? "Fermer" : "Menu";
+    });
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.textContent = "Menu";
+      });
+    });
+
+    // Bouton de rendez-vous flottant : visible une fois le hero passé, masqué en bas de page (bloc contact)
+    const fab = document.getElementById("fab");
+    const contact = document.getElementById("contact");
+    const onScroll = () => {
+      const pastHero = window.scrollY > 700;
+      const atContact = contact.getBoundingClientRect().top < window.innerHeight * .8;
+      fab.classList.toggle("show", pastHero && !atContact);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Frise de carrière : flèches de défilement
+    const rail = document.getElementById("rail");
+    document.querySelectorAll(".rail-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const step = rail.querySelector("li").getBoundingClientRect().width;
+        const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        rail.scrollBy({ left: step * 2 * Number(btn.dataset.dir), behavior: smooth ? "smooth" : "auto" });
+      });
+    });
+
+    // Apparition progressive des blocs
+    const reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: .1 });
+      reveals.forEach(el => io.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add("is-in"));
+    }
+  </script>
+</body>
+</html>

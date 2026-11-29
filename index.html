@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>LG Advisory | Laurent Gayet, stratégie patrimoniale et fiscale</title>
-  <meta name="description" content="LG Advisory, cabinet de stratégie patrimoniale fondé par Laurent Gayet, docteur en droit, ancien inspecteur des impôts et ancien Deputy CEO d'AXA Wealth Europe. Fiscalité, transmission, assurance-vie et mobilité internationale.">
+  <meta name="description" content="LG Advisory, cabinet de stratégie patrimoniale fondé par Laurent Gayet, docteur en droit, ancien inspecteur des finances publiques et ancien Deputy CEO d'AXA Wealth Europe. Fiscalité, transmission, assurance-vie et mobilité internationale.">
   <meta name="theme-color" content="#1F3A32">
   <meta property="og:title" content="LG Advisory | Stratégie patrimoniale et fiscale indépendante">
   <meta property="og:description" content="La rigueur du fiscaliste, la vision du consultant en stratégie patrimoniale.">
@@ -21,6 +21,14 @@
     @font-face {
       font-family: "Libre Caslon Display";
       src: url("fonts/libre-caslon-display.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    /* Piste C : Caslon Text romain pour les petits titres (Caslon Display est trop fin sous 1,8 rem) */
+    @font-face {
+      font-family: "Libre Caslon Text";
+      src: url("fonts/libre-caslon-text.woff2") format("woff2");
       font-weight: 400;
       font-style: normal;
       font-display: swap;
@@ -53,7 +61,7 @@
       --ink: #1F3A32;
       --ink-soft: #5B6B63;
       --brass: #B08D57;
-      --brass-strong: #8C6C38;
+      --brass-strong: #7A5C28; /* assombri : contraste AA en petit corps sur ivoire et sur sable */
       --brass-light: #D4B886;
       --rule: #DFD8CA;
       --on-deep: #F1EEE6;
@@ -62,6 +70,7 @@
 
       --serif: "Libre Caslon Display", "Baskerville", "Georgia", serif;
       --serif-italic: "Libre Caslon Text", "Baskerville", "Georgia", serif;
+      --serif-text: "Libre Caslon Text", "Baskerville", "Georgia", serif;
       --sans: "Figtree", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
       --wrap: 74rem;
@@ -117,6 +126,7 @@
       font-weight: 400;
       letter-spacing: -0.01em;
       margin: 0;
+      text-wrap: balance;
     }
     h1 em, h2 em, blockquote em {
       font-family: var(--serif-italic);
@@ -124,15 +134,20 @@
       font-size: .8em; /* Caslon Text a une hauteur d'x ~25 % plus grande que Caslon Display */
       letter-spacing: -0.02em;
     }
+    /* L'italique porte l'accent laiton partout, pas seulement sur fond vert */
+    h2 em { color: var(--brass-strong); }
+    .on-deep h2 em { color: var(--brass-light); }
     h2 {
       font-size: clamp(2rem, 3.8vw, 2.85rem);
       line-height: 1.12;
     }
     h3 {
-      font-size: 1.45rem;
-      line-height: 1.25;
+      font-family: var(--serif-text);
+      font-size: 1.25rem;
+      line-height: 1.3;
+      letter-spacing: -0.005em;
     }
-    p { margin: 0; }
+    p { margin: 0; text-wrap: pretty; }
 
     .eyebrow {
       display: flex;
@@ -240,9 +255,9 @@
     }
     .brand-text { display: grid; line-height: 1.15; }
     .brand-name {
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      letter-spacing: .01em;
+      font-family: var(--serif-text);
+      font-size: 1.1rem;
+      letter-spacing: 0;
     }
     .brand-tag {
       font-size: .7rem;
@@ -413,7 +428,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 30%;
+      object-position: 57% 50%;
     }
     .portrait figcaption {
       position: absolute;
@@ -430,9 +445,9 @@
     }
     .portrait figcaption strong {
       display: block;
-      font-family: var(--serif);
+      font-family: var(--serif-text);
       font-weight: 400;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       color: var(--ink);
       margin-bottom: .1rem;
     }
@@ -525,9 +540,9 @@
       gap: .75rem 2.25rem;
     }
     .press li {
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      color: #7C8A83;
+      font-family: var(--serif-text);
+      font-size: 1.05rem;
+      color: var(--ink-soft);
       white-space: nowrap;
     }
 
@@ -541,7 +556,8 @@
       align-items: end;
       margin-bottom: clamp(2.75rem, 5vw, 4.25rem);
     }
-    .section-head p {
+    /* :not(.eyebrow) : sans quoi le sur-titre héritait du corps et du gris du paragraphe */
+    .section-head p:not(.eyebrow) {
       color: var(--ink-soft);
       max-width: 32rem;
       font-size: 1.075rem;
@@ -590,7 +606,9 @@
       color: var(--brass);
       opacity: .8;
     }
-    .expertise-list li:hover {
+    /* Second sélecteur : .js .reveal.is-in annulait le soulèvement au survol */
+    .expertise-list li:hover,
+    .js .expertise-list li.reveal.is-in:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow);
       border-color: transparent;
@@ -622,48 +640,56 @@
     }
 
     /* Démarche */
+    /* Piste C : un seul panneau blanc (même langage que les chiffres clés), trois colonnes
+       séparées par des filets, grand numéro laiton, pastille fléchée sur chaque filet. */
     .steps {
+      --step-pad: clamp(1.75rem, 3.2vw, 2.75rem);
+      --step-num: clamp(3.25rem, 5vw, 4.25rem);
       list-style: none;
       margin: 0;
       padding: 0;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: clamp(2rem, 4vw, 3.5rem);
       counter-reset: step;
-      position: relative;
-    }
-    .steps::before {
-      /* Fil qui relie les étapes */
-      content: "";
-      position: absolute;
-      top: 2.25rem;
-      left: 2.25rem;
-      right: 2.25rem;
-      height: 1px;
-      background: linear-gradient(90deg, var(--brass), var(--rule) 85%);
+      background: var(--card);
+      border-top: 3px solid var(--brass);
+      box-shadow: var(--shadow);
     }
     .steps li {
       position: relative;
       counter-increment: step;
+      padding: var(--step-pad);
+      padding-bottom: calc(var(--step-pad) + .5rem);
     }
+    .steps li + li { border-left: 1px solid var(--rule); }
     .steps li::before {
-      content: counter(step);
+      content: counter(step, decimal-leading-zero);
+      display: block;
+      font-family: var(--serif);
+      font-size: var(--step-num);
+      line-height: 1;
+      height: var(--step-num);
+      color: var(--brass);
+      margin-bottom: 1.75rem;
+    }
+    .steps li + li::after {
+      /* Pastille fléchée à cheval sur le filet : le passage d'une étape à la suivante */
+      content: "\2192";
+      position: absolute;
+      left: 0;
+      top: calc(var(--step-pad) + var(--step-num) / 2);
+      transform: translate(-50%, -50%);
       display: grid;
       place-items: center;
-      width: 4.5rem;
-      height: 4.5rem;
+      width: 2.25rem;
+      height: 2.25rem;
       border-radius: 50%;
-      background: var(--deep);
-      color: var(--brass-light);
-      font-family: var(--serif);
-      font-size: 1.9rem;
-      line-height: 1;
-      padding-top: .2rem;
-      margin-bottom: 1.75rem;
-      box-shadow: 0 0 0 .5rem var(--sand);
-      position: relative;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      color: var(--brass-strong);
+      font: 500 1rem/1 var(--sans);
     }
-    .steps h3 { margin-bottom: .6rem; }
+    .steps h3 { font-size: 1.4rem; margin-bottom: .7rem; }
     .steps p { color: var(--ink-soft); }
     .steps .step-tag {
       display: block;
@@ -672,21 +698,23 @@
       letter-spacing: .14em;
       text-transform: uppercase;
       color: var(--brass-strong);
-      margin-bottom: .4rem;
+      margin-bottom: .5rem;
     }
     @media (max-width: 800px) {
-      .steps { grid-template-columns: 1fr; gap: 2.25rem; }
-      .steps::before {
-        top: 2.25rem;
-        bottom: 2.25rem;
-        left: 2.25rem;
-        right: auto;
-        width: 1px;
-        height: auto;
-        background: linear-gradient(180deg, var(--brass), var(--rule));
+      .steps { grid-template-columns: 1fr; }
+      .steps li {
+        display: grid;
+        grid-template-columns: 4.25rem 1fr;
+        column-gap: .5rem;
+        padding-bottom: var(--step-pad);
       }
-      .steps li { padding-left: 6.25rem; min-height: 4.5rem; }
-      .steps li::before { position: absolute; left: 0; top: 0; }
+      .steps li::before { grid-row: span 3; --step-num: 2.75rem; margin: 0; }
+      .steps li + li { border-left: 0; border-top: 1px solid var(--rule); }
+      .steps li + li::after {
+        left: calc(var(--step-pad) + 1.25rem);
+        top: 0;
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
     }
 
     /* Parcours */
@@ -725,9 +753,13 @@
     }
     .signature strong {
       display: block;
-      font-family: var(--serif);
+      font-family: var(--serif-text);
       font-weight: 400;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
+    }
+    /* Le texte accompagne la frise au défilement au lieu de laisser un vide sous la signature */
+    @media (min-width: 901px) {
+      .parcours-text { position: sticky; top: 7rem; }
     }
     .signature span { font-size: .9rem; color: var(--ink-soft); }
 
@@ -782,9 +814,9 @@
     }
     .timeline .role {
       display: block;
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      line-height: 1.3;
+      font-family: var(--serif-text);
+      font-size: 1.05rem;
+      line-height: 1.35;
       margin: .15rem 0 .1rem;
     }
     .timeline .org {
@@ -877,8 +909,8 @@
     }
     .article-meta time { color: var(--ink-soft); font-weight: 500; }
     .articles h3 {
-      font-size: 1.35rem;
-      line-height: 1.3;
+      font-size: 1.2rem;
+      line-height: 1.35;
       margin-bottom: 1.75rem;
       transition: color .2s;
     }
@@ -1126,8 +1158,9 @@
           <p class="eyebrow">Stratégie patrimoniale et fiscale indépendante</p>
           <h1>La rigueur du fiscaliste, la vision du <em>consultant en stratégie patrimoniale.</em></h1>
           <p class="hero-lead">
-            Inspecteur des impôts, avocat fiscaliste, puis dirigeant chez Crédit Suisse et AXA
-            jusqu'au poste de Deputy CEO d'AXA Wealth Europe&nbsp;: Laurent Gayet met près de
+            Ancien inspecteur des finances publiques, avocat fiscaliste, puis directeur juridique
+            et fiscal dans une banque d'assurance et chez AXA, jusqu'au poste d'intrapreneuriat
+            de Deputy CEO d'AXA Wealth Europe&nbsp;: Laurent Gayet met près de
             quarante ans d'expérience au service de vos décisions patrimoniales, en collaboration
             technique étroite avec un réseau international de professionnels du droit.
           </p>
@@ -1142,7 +1175,7 @@
 
         <figure class="portrait">
           <div class="portrait-frame">
-            <img src="portrait.jpg" alt="Portrait de Laurent Gayet" width="1149" height="1149" fetchpriority="high">
+            <img src="portrait.jpg" alt="Portrait de Laurent Gayet" width="1772" height="1182" fetchpriority="high">
           </div>
           <figcaption>
             <strong>Laurent Gayet</strong>
@@ -1162,14 +1195,14 @@
           </li>
           <li>
             <span class="stat-value">3</span>
-            <span class="stat-label">métiers exercés&nbsp;: inspecteur des impôts, avocat fiscaliste, dirigeant</span>
+            <span class="stat-label">métiers exercés&nbsp;: inspecteur des finances publiques, avocat fiscaliste, dirigeant</span>
           </li>
           <li>
             <span class="stat-value">2</span>
             <span class="stat-label">places patrimoniales maîtrisées&nbsp;: la France et le Luxembourg</span>
           </li>
           <li>
-            <span class="stat-value">33</span>
+            <span class="stat-value">42</span>
             <span class="stat-label">articles, tribunes, entretiens et interventions dans la presse spécialisée</span>
           </li>
         </ul>
@@ -1210,7 +1243,7 @@
               <svg viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M12 5.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M5 7l-3 7a3 3 0 0 0 6 0L5 7M19 7l-3 7a3 3 0 0 0 6 0l-3-7"/></svg>
             </span>
             <h3>Fiscalité et droit du patrimoine</h3>
-            <p>Analyser l'impact fiscal de vos choix avant de les faire, avec le regard de quelqu'un qui a été inspecteur des impôts puis avocat fiscaliste.</p>
+            <p>Analyser l'impact fiscal de vos choix avant de les faire, avec le regard de quelqu'un qui a été inspecteur des finances publiques puis avocat fiscaliste.</p>
           </li>
           <li class="reveal" style="--d:.08s">
             <span class="icon" aria-hidden="true">
@@ -1279,7 +1312,7 @@
           <h2>Quarante ans <em>des deux côtés</em> de la fiscalité</h2>
           <p class="lead">
             Docteur en droit, Laurent Gayet a commencé sa carrière au ministère des Finances
-            comme inspecteur des impôts.
+            comme inspecteur des finances publiques.
           </p>
           <p>
             Il a ensuite exercé comme fiscaliste en banque, directeur fiscal, puis avocat chez
@@ -1296,7 +1329,7 @@
             dans un cadre indépendant.
           </p>
           <div class="signature">
-            <img src="portrait.jpg" alt="" width="56" height="56" loading="lazy">
+            <img src="portrait-vignette.jpg" alt="" width="56" height="56" loading="lazy">
             <div>
               <strong>Laurent Gayet</strong>
               <span>Fondateur de LG Advisory</span>
@@ -1350,7 +1383,7 @@
             </li>
             <li>
               <span class="years">1985 – 1990</span>
-              <span class="role">Inspecteur des impôts</span>
+              <span class="role">Inspecteur des finances publiques</span>
               <span class="org">Ministère des Finances</span>
             </li>
           </ol>
@@ -1379,7 +1412,7 @@
             <h2>Publications <em>et interventions</em></h2>
           </div>
           <p>
-            Plus de trente articles, tribunes, entretiens et interventions dans la presse patrimoniale
+            Plus de quarante articles, tribunes, entretiens et interventions dans la presse patrimoniale
             depuis 2006, sur la fiscalité, l'assurance-vie, la transmission et les évolutions du métier.
           </p>
         </div>
@@ -1401,10 +1434,10 @@
             </a>
           </li>
           <li class="reveal" style="--d:.16s">
-            <a href="https://www.decideurs-magazine.com/patrimoine-am/55408-laurent-gayet-axa-wealth-europe-les-gerants-de-fonds-monetaires-et-les-fonds-euro-boostes-des-assureurs-retrouvent-leur-attrait-dans-le-contexte-inflationniste-mais-est-ce-durable-2.html" target="_blank" rel="noopener">
-              <span class="article-meta"><span>Décideurs Magazine</span><time datetime="2023">2023</time></span>
-              <h3>Fonds monétaires et fonds euros boostés&nbsp;: un regain d&#x27;attrait durable&nbsp;?</h3>
-              <span class="read-more">Lire l'entretien <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+            <a href="articles/2024-agefi-luxembourg-transhumance.html">
+              <span class="article-meta"><span>AGEFI Luxembourg</span><time datetime="2024-10">2024</time></span>
+              <h3>Gestion de fortune&nbsp;: la transhumance du siècle est en marche</h3>
+              <span class="read-more">Lire la tribune <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
             </a>
           </li>
         </ul>

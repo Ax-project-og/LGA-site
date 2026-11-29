@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Planche de comparaison des pistes de design : page de travail, non publiée (voir .assetsignore) -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pistes de design | LG Advisory</title>
+  <style>
+    @font-face {
+      font-family: "Figtree";
+      src: url("../fonts/figtree.woff2") format("woff2");
+      font-weight: 300 900;
+      font-display: swap;
+    }
+    :root {
+      --green: #1F3A32;
+      --page: #F4F3EE;
+      --card: #FFFFFF;
+      --ink: #1F3A32;
+      --ink-soft: #55665E;
+      --rule: rgba(31, 58, 50, .16);
+      color-scheme: light;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 1rem/1.6 "Figtree", "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 78rem;
+      margin: 0 auto;
+      padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2.5rem);
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 .75rem;
+    }
+    .intro { color: var(--ink-soft); max-width: 44rem; margin: 0 0 2.5rem; }
+    .grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .piste {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      overflow: hidden;
+    }
+    /* Aperçu : la vraie page, réduite dans un cadre */
+    .preview {
+      position: relative;
+      height: 22rem;
+      overflow: hidden;
+      border-bottom: 1px solid var(--rule);
+      background: var(--page);
+    }
+    .preview iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1440px;
+      height: 1400px;
+      border: 0;
+      transform-origin: 0 0;
+      pointer-events: none;
+    }
+    .body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+    .tag { font-size: .8125rem; font-weight: 600; color: var(--ink-soft); margin: 0 0 .25rem; }
+    h2 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 .75rem; }
+    .body ul { margin: 0 0 1.5rem; padding-left: 1.1rem; color: var(--ink-soft); font-size: .95rem; }
+    .body li + li { margin-top: .3rem; }
+    .open {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-block;
+      padding: .7rem 1.2rem;
+      background: var(--green);
+      color: #F3F5F0;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .open:hover { background: #172C26; }
+    .open:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .row-title { margin: 3rem 0 1rem; font-size: 1.1rem; color: var(--ink-soft); }
+    .note { margin: 2.5rem 0 0; font-size: .9rem; color: var(--ink-soft); max-width: 52rem; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pistes de design pour l'accueil</h1>
+    <p class="intro">
+      Le site actuel et ses alternatives. Mêmes textes, même vert (#1F3A32). La C reprend l'actuel en le finissant mieux&nbsp;;
+      la D garde ses polices et ses couleurs mais change toute la structure. Seule la page d'accueil est maquettée.
+    </p>
+
+    <ul class="grid">
+      <li class="piste">
+        <div class="preview"><iframe src="../index.html" title="Aperçu du site actuel" tabindex="-1" loading="lazy"></iframe></div>
+        <div class="body">
+          <p class="tag">Version en place</p>
+          <h2>Actuel</h2>
+          <ul>
+            <li>Vert profond dominant, accents laiton</li>
+            <li>Titres en Caslon, rosace guillochée</li>
+            <li>Registre banque privée classique</li>
+          </ul>
+          <a class="open" href="../index.html">Ouvrir l'actuel</a>
+        </div>
+      </li>
+      <li class="piste">
+        <div class="preview"><iframe src="c/index.html" title="Aperçu de la piste C" tabindex="-1" loading="lazy"></iframe></div>
+        <div class="body">
+          <p class="tag">Piste C</p>
+          <h2>Actuel, abouti</h2>
+          <ul>
+            <li>Même design, mêmes couleurs, même structure</li>
+            <li>Petits titres en Caslon Text (plus lisibles), section Démarche refaite</li>
+            <li>Corrections de finition&nbsp;: sur-titres, contrastes, survols, colonne Parcours</li>
+          </ul>
+          <a class="open" href="c/index.html">Ouvrir la piste C</a>
+        </div>
+      </li>
+      <li class="piste">
+        <div class="preview"><iframe src="d/index.html" title="Aperçu de la piste D" tabindex="-1" loading="lazy"></iframe></div>
+        <div class="body">
+          <p class="tag">Piste D</p>
+          <h2>Les deux côtés</h2>
+          <ul>
+            <li>Page coupée en deux&nbsp;: vert d'un côté, ivoire de l'autre</li>
+            <li>Les phrases se rejoignent sur la couture, qui se déplace d'une section à l'autre</li>
+            <li>Mêmes polices et couleurs que l'actuel, structure entièrement nouvelle</li>
+          </ul>
+          <a class="open" href="d/index.html">Ouvrir la piste D</a>
+        </div>
+      </li>
+    </ul>
+
+    <h2 class="row-title">Pistes écartées</h2>
+    <ul class="grid">
+      <li class="piste">
+        <div class="preview"><iframe src="a/index.html" title="Aperçu de la piste A" tabindex="-1" loading="lazy"></iframe></div>
+        <div class="body">
+          <p class="tag">Piste A</p>
+          <h2>Éditoriale claire</h2>
+          <ul>
+            <li>Fond papier, le vert devient l'encre</li>
+            <li>Grande serif contemporaine (Newsreader), filets fins, pas de cartes</li>
+            <li>Registre revue, cabinet d'auteur</li>
+          </ul>
+          <a class="open" href="a/index.html">Ouvrir la piste A</a>
+        </div>
+      </li>
+      <li class="piste">
+        <div class="preview"><iframe src="b/index.html" title="Aperçu de la piste B" tabindex="-1" loading="lazy"></iframe></div>
+        <div class="body">
+          <p class="tag">Piste B</p>
+          <h2>Aplats contemporains</h2>
+          <ul>
+            <li>Page crème, grands panneaux verts arrondis</li>
+            <li>Linéale à caractère (Bricolage Grotesque), accent terre cuite</li>
+            <li>Registre chaleureux, direct, actuel</li>
+          </ul>
+          <a class="open" href="b/index.html">Ouvrir la piste B</a>
+        </div>
+      </li>
+    </ul>
+
+    <p class="note">
+      Dans les maquettes, les liens Publications, Contact et pages légales mènent aux pages actuelles,
+      qui gardent pour l'instant l'ancien design. Elles ne seront déclinées qu'une fois une piste retenue.
+    </p>
+  </main>
+
+  <script>
+    // Met chaque aperçu à l'échelle de son cadre
+    const fit = () => document.querySelectorAll(".preview").forEach(box => {
+      box.querySelector("iframe").style.transform = "scale(" + box.clientWidth / 1440 + ")";
+    });
+    addEventListener("resize", fit);
+    fit();
+  </script>
+</body>
+</html>
