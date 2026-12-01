@@ -4,7 +4,7 @@ Ce fichier guide Claude Code sur ce dépôt. C'est une ébauche : à enrichir au
 
 ## Le projet
 - **LG Advisory** (Laurent Gayet Advisory) : cabinet de conseil patrimonial et fiscal indépendant
-  fondé en 2026 par Laurent Gayet (docteur en droit, ancien inspecteur des finances publiques, avocat fiscaliste,
+  fondé en 2026 par Laurent Gayet (ancien inspecteur des finances publiques, avocat fiscaliste,
   ancien Deputy CEO d'AXA Wealth Europe).
 - Expertises : fiscalité et droit du patrimoine, transmission, assurance-vie FR/LU, mobilité internationale.
 - Public : familles, dirigeants, professionnels du patrimoine. Ton sobre, précis, haut de gamme, sans jargon marketing.

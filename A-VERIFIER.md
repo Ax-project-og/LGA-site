@@ -19,8 +19,8 @@ Dernière mise à jour : 10/11/2026.
       article masqué. Il est signé par la journaliste Pascale Besses-Boumard et cite Laurent Gayet.
       Faut-il le publier comme entretien ? Si oui, le texte reste à retranscrire.
       → `2021-gestion-de-fortune-luxembourg-solidite.html`
-- [ ] **Crédit Suisse** : l'intro de l'accueil dit maintenant « Directeur juridique et fiscal dans une
-      banque d'assurance ». En revanche, le Parcours (`index.html`, « Crédit Suisse en France ») et la
+- [ ] **Crédit Suisse** : l'intro de l'accueil dit maintenant « directeur juridique et fiscal
+      banque et assurance ». En revanche, le Parcours (`index.html`, « Crédit Suisse en France ») et la
       frise (« Crédit Suisse (France) ») nomment toujours Crédit Suisse. Faut-il harmoniser ?
 
 ## 2. Pages ou scans manquants
