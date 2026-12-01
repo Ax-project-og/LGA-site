@@ -21,8 +21,8 @@
 - Désormais, **toute entrée DNS se gère dans Cloudflare**, plus dans la zone OVH.
 
 ## Ensuite (dans l'ordre)
-1. Commiter et pousser les modifs de l'accueil.
-2. Formulaire : Turnstile (clés), puis Brevo (domaine, entrées DNS **dans Cloudflare**, expéditeur `site@`, clé API).
+1. ~~Commiter et pousser les modifs de l'accueil~~ : fait (f1b8f54).
+2. Formulaire : Turnstile (widget créé, Site key dans `contact.html` ; reste le secret `TURNSTILE_SECRET` dans le Worker), puis Brevo (domaine, entrées DNS **dans Cloudflare**, expéditeur `site@`, clé API).
    Détails dans `DEPLOIEMENT.md`, phase A4-A6.
 3. En option : réactiver DNSSEC depuis Cloudflare (code DS à recopier chez OVH).
 4. Mise en ligne sur `lg-advisory.eu` (*Custom domain* du Worker) **seulement une fois les `[À compléter]`
