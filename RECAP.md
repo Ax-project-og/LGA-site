@@ -22,8 +22,10 @@
 
 ## Ensuite (dans l'ordre)
 1. ~~Commiter et pousser les modifs de l'accueil~~ : fait (f1b8f54).
-2. Formulaire : Turnstile (widget créé, Site key dans `contact.html` ; reste le secret `TURNSTILE_SECRET` dans le Worker), puis Brevo (domaine, entrées DNS **dans Cloudflare**, expéditeur `site@`, clé API).
-   Détails dans `DEPLOIEMENT.md`, phase A4-A6.
+2. ~~Formulaire~~ : **fait (01/12/2026)**. Turnstile (Site key dans `contact.html`, secret `TURNSTILE_SECRET` en type *Secret* dans le Worker,
+   hostnames du widget : adresse workers.dev + lg-advisory.eu) et Brevo (domaine authentifié, DNS dans Cloudflare,
+   expéditeur `site@lg-advisory.eu`, clé API `BREVO_API_KEY` limitée aux e-mails transactionnels).
+   Les variables du Worker doivent être de type **Secret** : les variables *Text* sont effacées à chaque redéploiement.
 3. En option : réactiver DNSSEC depuis Cloudflare (code DS à recopier chez OVH).
 4. Mise en ligne sur `lg-advisory.eu` (*Custom domain* du Worker) **seulement une fois les `[À compléter]`
    des mentions légales remplis**.
