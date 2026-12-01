@@ -6,6 +6,8 @@
   "name": "lg-advisory",
   "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
+  // Conserve les variables créées dans le tableau de bord lors des redéploiements depuis GitHub
+  "keep_vars": true,
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

@@ -41,13 +41,15 @@ Ce fichier guide Claude Code sur ce dépôt. C'est une ébauche : à enrichir au
 - `LG article scan/` : PDF scannés d'origine (non publiés), renommés `AAAA-revue-sujet[-n].pdf` ; `_correspondance.tsv` garde les noms d'origine.
   Ajouter un article : scanner, renommer, exporter les JPEG, écrire la source, lancer le script.
 - `test.html` : page de travail (non publiée, dans `.assetsignore`) comparant 6 pistes d'encadrés pour la liste des publications.
+- `prototypes.html` : page de travail (non publiée) à onglets : 5 variantes des chiffres clés et 5 variantes du bandeau « Ses analyses dans ». Aucune décision.
 - `portrait.jpg` : photo de Laurent Gayet (paysage 1772×1182, remplacée le 29/11/2026), recadrée en 4:5 dans le hero (`object-position: 57% 50%`)
-  et utilisée pour `og:image` ; `portrait-vignette.jpg` (168 px, recadrée sur le visage) pour la signature du Parcours.
+  ; `portrait-vignette.jpg` (168 px, recadrée sur le visage) pour la signature du Parcours.
+- `og-image.jpg` : image de partage 1200×630 (titre du hero + photo), référencée par `og:image` sur l'accueil et Publications.
 - `contact.html` (ex-`rendez-vous.html`) : page « Contact » (bouton du menu ; les boutons de l'accueil gardent « Prendre rendez-vous ») (en-tête vert, formulaire de demande dans une carte blanche,
   colonne « Comment se déroule le premier échange » + carte coordonnées). Page plus large que les autres :
   en-tête, contenu et footer utilisent `.wrap-wide` (`--wrap-wide` 86rem au lieu de 74rem). Tous les liens vers le formulaire
   y mènent. Le formulaire poste vers `/api/rendez-vous` (envoi `fetch`, repli sans JS par redirection `?envoye=1` / `?erreur=1`).
-- `worker/index.js` + `wrangler.jsonc` : Worker Cloudflare qui sert les fichiers (binding `ASSETS`) et traite le formulaire
+- `worker/index.js` + `wrangler.jsonc` : Worker Cloudflare (`keep_vars: true` : les variables du tableau de bord survivent aux redéploiements ; secrets de type *Secret*) qui sert les fichiers (binding `ASSETS`) et traite le formulaire
   (pot-de-miel, vérification Turnstile avec le secret `TURNSTILE_SECRET`, e-mail à contact@ via l'API Brevo, secret `BREVO_API_KEY`).
   Rien n'est stocké. `.assetsignore` liste les fichiers à ne pas publier (y ajouter tout nouveau fichier interne).
 - `mentions-legales.html` et `confidentialite.html` : pages légales (sommaire latéral, sections numérotées).
@@ -70,8 +72,8 @@ Ce fichier guide Claude Code sur ce dépôt. C'est une ébauche : à enrichir au
   Démarche en panneau blanc à trois colonnes, sur-titres de `.section-head` qui n'héritent plus du paragraphe, `--brass-strong` assombri,
   survol des cartes rétabli, colonne Parcours collante) et `pistes/d/` « Les deux côtés » (page coupée vert / ivoire, phrases qui se
   rejoignent sur la couture, frise de carrière horizontale ; mêmes polices et couleurs que l'actuel).
-  **Décision du 29/11/2026 : piste C retenue et appliquée à `index.html`** (D, A et B restent comme archives). Les autres pages
-  n'ont pas encore reçu les corrections communes de C (`--brass-strong` assombri, Caslon Text romain pour les petits titres).
+  **Décision du 29/11/2026 : piste C retenue et appliquée à `index.html`** (D, A et B restent comme archives). Ses corrections communes
+  (`--brass-strong` assombri, `h3` et `.brand-name` en Caslon Text romain, `text-wrap`) ont été reportées le 01/12/2026 sur toutes les pages et le gabarit des articles.
 - Pas de build, pas de dépendances, pas de tests. Aperçu local : ouvrir le fichier dans un navigateur ;
   pour tester le formulaire : `.dev.vars` + `npx wrangler dev` (voir `DEPLOIEMENT.md`).
 
@@ -130,7 +132,6 @@ Ce fichier guide Claude Code sur ce dépôt. C'est une ébauche : à enrichir au
   **Aucune mise en ligne tant qu'il en reste.** Reporter aussi les mentions réglementaires dans le footer (bloc commenté).
 - Téléphone (bloc commenté dans Contact).
 - Dates à vérifier : fin de période AXA Wealth Europe (timeline) et publications marquées « année à vérifier ».
-- Image de partage `og:image` au format 1200×630.
 - Avant la mise en ligne du formulaire (voir `DEPLOIEMENT.md`) : remplacer la clé Turnstile de test
   (`data-sitekey` de `contact.html`), définir les secrets `TURNSTILE_SECRET` et `BREVO_API_KEY`,
   et configurer Brevo (domaine authentifié dans la zone DNS OVH, clé API). La messagerie contact@ reste chez OVH.

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototypes | LG Advisory</title>
+  <!-- Page de travail : non publiée (voir .assetsignore) -->
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    @font-face { font-family: "Libre Caslon Display"; src: url("fonts/libre-caslon-display.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Libre Caslon Text"; src: url("fonts/libre-caslon-text.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Libre Caslon Text"; src: url("fonts/libre-caslon-text-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+    @font-face { font-family: "Figtree"; src: url("fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+    :root {
+      --deep: #1F3A32; --deeper: #152A23; --deepest: #0F1F1A;
+      --ivory: #F7F5EF; --sand: #EDE8DD; --card: #FFFFFF;
+      --ink: #1F3A32; --ink-soft: #5B6B63;
+      --brass: #B08D57; --brass-strong: #7A5C28; --brass-light: #D4B886;
+      --rule: #DFD8CA; --on-deep: #F1EEE6; --on-deep-soft: #B5C2BA; --rule-deep: rgba(212, 184, 134, .22);
+      --serif: "Libre Caslon Display", "Baskerville", "Georgia", serif;
+      --serif-text: "Libre Caslon Text", "Baskerville", "Georgia", serif;
+      --sans: "Figtree", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --wrap: 74rem; --gutter: clamp(1rem, 5vw, 3rem);
+      --shadow: 0 1px 2px rgba(15, 31, 26, .04), 0 18px 45px -18px rgba(15, 31, 26, .22);
+      color-scheme: light;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--sand); color: var(--ink); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    p { margin: 0; }
+    .wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
+
+    /* ---------- Page de travail ---------- */
+    .top { background: var(--deeper); color: var(--on-deep); position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 0 var(--rule-deep); }
+    .top-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding: 1rem 0; }
+    .top h1 { margin: 0; font: 400 1.35rem/1.2 var(--serif-text); }
+    .top h1 span { display: block; font: 600 .7rem/1.4 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--brass-light); }
+    .tabs { display: flex; gap: .4rem; }
+    .tab { font: 500 .95rem var(--sans); color: var(--on-deep); background: transparent; border: 1px solid var(--rule-deep); padding: .6rem 1.1rem; border-radius: 2px; cursor: pointer; }
+    .tab[aria-selected="true"] { background: var(--brass-light); color: var(--deepest); border-color: var(--brass-light); }
+    .tab:focus-visible, .proto-head a:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 3px; }
+    .intro { padding: 2rem 0 .5rem; color: var(--ink-soft); font-size: .95rem; max-width: 52rem; }
+    .panel[hidden] { display: none; }
+    .proto { padding: 2.25rem 0 1rem; }
+    .proto-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin-bottom: 1rem; }
+    .proto-num { font: 400 1.9rem/1 var(--serif); color: var(--brass-strong); }
+    .proto-head h2 { margin: 0; font: 400 1.35rem/1.3 var(--serif-text); }
+    .proto-head p { flex: 1 0 100%; color: var(--ink-soft); font-size: .925rem; padding-right: max(0px, calc(100% - 52rem)); }
+    .stage { border: 1px solid var(--rule); overflow: hidden; background: var(--ivory); }
+    .stage-hero { background: var(--deep); height: 7rem; position: relative; }
+    .stage-hero::after { content: "Fin du hero"; position: absolute; left: 1rem; top: .8rem; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(181, 194, 186, .5); }
+    .stage-body { padding: 0 clamp(1rem, 4vw, 2.5rem) 2.5rem; }
+    .overlap { margin-top: -4.5rem; position: relative; }
+    .stage-plain { padding: 2.5rem clamp(1rem, 4vw, 2.5rem); }
+
+    /* Contenu commun */
+    .num { font-family: var(--serif); line-height: 1; color: var(--deep); }
+    .num small { font-size: .45em; color: var(--brass-strong); margin-left: .2rem; }
+    .lbl { font-size: .925rem; line-height: 1.45; color: var(--ink-soft); }
+    .kicker { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--brass-strong); }
+
+    /* =====================================================================
+       KPI 1 : panneau blanc, étiquettes courtes et listes structurées
+       ===================================================================== */
+    .k1 { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-top: 3px solid var(--brass); box-shadow: var(--shadow); }
+    .k1 li { padding: 2rem 1.75rem; }
+    .k1 li + li { border-left: 1px solid var(--rule); }
+    .k1 .kicker { margin-bottom: 1rem; }
+    .k1 .num { display: block; font-size: clamp(2.6rem, 4vw, 3.3rem); margin-bottom: .8rem; }
+    .k1 .list li { padding: 0 0 0 1rem; border: 0; position: relative; font-size: .9rem; line-height: 1.5; color: var(--ink-soft); }
+    .k1 .list li::before { content: ""; position: absolute; left: 0; top: .72em; width: .5rem; height: 1px; background: var(--brass); }
+
+    /* =====================================================================
+       KPI 2 : intégrés au vert, sans carte
+       ===================================================================== */
+    .stage-k2 { background: var(--deep); color: var(--on-deep); padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 0; }
+    .k2 { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule-deep); }
+    .k2 li { padding: 2rem 1.75rem 2.25rem 0; }
+    .k2 li + li { padding-left: 1.75rem; border-left: 1px solid var(--rule-deep); }
+    .k2 .num { display: block; font-size: clamp(2.8rem, 4.4vw, 3.6rem); color: var(--brass-light); margin-bottom: .8rem; }
+    .k2 .num small { color: var(--on-deep-soft); }
+    .k2 .lbl { color: var(--on-deep-soft); }
+    .stage-k2 + .stage-tail { height: 2.5rem; background: var(--ivory); }
+
+    /* =====================================================================
+       KPI 3 : bento asymétrique, « 40 ans » en vedette
+       ===================================================================== */
+    .k3 { display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: auto auto; gap: 1px; background: var(--rule); box-shadow: var(--shadow); }
+    .k3 li { background: var(--card); padding: 1.75rem; }
+    .k3 .lead { grid-row: span 2; background: var(--deeper); color: var(--on-deep); padding: 2.25rem; display: flex; flex-direction: column; justify-content: flex-end; border-top: 3px solid var(--brass); }
+    .k3 .lead .num { font-size: clamp(5rem, 9vw, 7.5rem); color: var(--brass-light); }
+    .k3 .lead .num small { color: var(--on-deep-soft); font-size: .3em; }
+    .k3 .lead .lbl { color: var(--on-deep-soft); font-size: 1rem; margin-top: 1rem; max-width: 18rem; }
+    .k3 .num { display: block; font-size: 2.6rem; margin-bottom: .6rem; }
+    .k3 .wide { grid-column: span 2; display: flex; align-items: center; gap: 1.75rem; }
+    .k3 .wide .num { margin: 0; }
+
+    /* =====================================================================
+       KPI 4 : chiffres en filigrane derrière le texte
+       ===================================================================== */
+    .k4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .k4 li { position: relative; overflow: hidden; background: var(--card); box-shadow: var(--shadow); padding: 4.25rem 1.5rem 1.75rem; min-height: 13.5rem; }
+    .k4 .ghost { position: absolute; right: -.35rem; top: -1.6rem; font: 400 9rem/1 var(--serif); color: var(--brass); opacity: .16; pointer-events: none; }
+    .k4 .kicker { position: relative; margin-bottom: .5rem; }
+    .k4 strong { position: relative; display: block; font: 400 1.35rem/1.25 var(--serif-text); color: var(--ink); margin-bottom: .6rem; }
+    .k4 .lbl { position: relative; font-size: .875rem; }
+
+    /* =====================================================================
+       KPI 5 : chiffres cerclés et étiquettes
+       ===================================================================== */
+    .k5 { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); box-shadow: var(--shadow); border-top: 3px solid var(--brass); }
+    .k5 > li { padding: 2rem 1.5rem; display: grid; justify-items: start; align-content: start; gap: .9rem; }
+    .k5 > li + li { border-left: 1px solid var(--rule); }
+    .k5 .ring { display: grid; place-items: center; width: 4.75rem; height: 4.75rem; border-radius: 50%; border: 1px solid var(--brass); box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 5px rgba(176, 141, 87, .35); }
+    .k5 .ring .num { font-size: 2rem; padding-top: .2rem; }
+    .k5 .ring .num small { display: block; font-size: .38em; margin: .1rem 0 0; text-align: center; }
+    .k5 strong { font: 400 1.15rem/1.3 var(--serif-text); color: var(--ink); }
+    .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .chips li { font-size: .78rem; line-height: 1.3; padding: .3rem .6rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-soft); background: var(--ivory); }
+
+    /* =====================================================================
+       PRESSE 1 : centrée entre deux filets, séparateurs laiton
+       ===================================================================== */
+    .p1 { text-align: center; }
+    .p1 .p-label { display: flex; align-items: center; gap: 1.25rem; font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--brass-strong); margin-bottom: 1.25rem; }
+    .p1 .p-label::before, .p1 .p-label::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+    .p1 ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 0; }
+    .p1 li { font: 400 1.15rem var(--serif-text); color: var(--ink); white-space: nowrap; }
+    .p1 li:not(:last-child)::after { content: "·"; color: var(--brass); margin: 0 1.1rem; }
+
+    /* =====================================================================
+       PRESSE 2 : bandeau vert défilant
+       ===================================================================== */
+    .p2 { display: flex; align-items: stretch; background: var(--deep); color: var(--on-deep); overflow: hidden; }
+    .p2 .p-label { flex: none; display: flex; align-items: center; padding: 0 1.5rem; background: var(--deeper); font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--brass-light); border-right: 1px solid var(--rule-deep); position: relative; z-index: 1; }
+    .p2 .track { flex: 1; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .p2 ul { display: flex; width: max-content; animation: defile 32s linear infinite; }
+    .p2 li { font: italic 400 1.3rem var(--serif-text); padding: 1.15rem 0; white-space: nowrap; color: var(--on-deep); }
+    .p2 li::after { content: "✦"; font-style: normal; font-size: .6rem; color: var(--brass-light); margin: 0 2rem; vertical-align: .3em; }
+    .p2:hover ul { animation-play-state: paused; }
+    @keyframes defile { to { transform: translateX(-50%); } }
+
+    /* =====================================================================
+       PRESSE 3 : grille de cartouches
+       ===================================================================== */
+    .p3 .kicker { margin-bottom: 1rem; }
+    .p3 ul { display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--rule); background: var(--card); }
+    .p3 li { display: grid; place-items: center; text-align: center; min-height: 5.5rem; padding: 1rem .75rem; font: 400 1.05rem/1.25 var(--serif-text); color: var(--ink); }
+    .p3 li + li { border-left: 1px solid var(--rule); }
+    .p3 li:hover { background: var(--ivory); color: var(--brass-strong); }
+
+    /* =====================================================================
+       PRESSE 4 : grands titres en italique
+       ===================================================================== */
+    .p4 { display: grid; grid-template-columns: auto 1fr; gap: 1rem 3rem; align-items: start; border-top: 1px solid var(--rule); padding-top: 1.75rem; }
+    .p4 .kicker { padding-top: .6rem; }
+    .p4 ul { display: flex; flex-wrap: wrap; gap: .25rem 0; }
+    .p4 li { font: italic 400 clamp(1.4rem, 2.4vw, 1.85rem)/1.35 var(--serif-text); color: var(--deep); white-space: nowrap; }
+    .p4 li:not(:last-child)::after { content: "/"; font-style: normal; color: var(--brass); margin: 0 .9rem; font-family: var(--serif); }
+
+    /* =====================================================================
+       PRESSE 5 : encadré avec lien vers les publications
+       ===================================================================== */
+    .p5 { display: grid; grid-template-columns: 15rem 1fr; background: var(--card); box-shadow: var(--shadow); }
+    .p5 .side { background: var(--sand); padding: 1.75rem; border-left: 3px solid var(--brass); display: grid; align-content: space-between; gap: 1.25rem; }
+    .p5 .side strong { display: block; font: 400 1.5rem/1.2 var(--serif); color: var(--ink); margin-top: .5rem; }
+    .p5 .side a { font-size: .9rem; font-weight: 500; color: var(--brass-strong); text-decoration: none; border-bottom: 1px solid currentColor; justify-self: start; }
+    .p5 ul { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .p5 li { padding: 1.4rem 1.5rem; font: 400 1.1rem var(--serif-text); color: var(--ink); border-bottom: 1px solid var(--rule); }
+    .p5 li:nth-child(3n+2), .p5 li:nth-child(3n+3) { border-left: 1px solid var(--rule); }
+    .p5 li:nth-last-child(-n+3) { border-bottom: 0; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .k1, .k2, .k5 { grid-template-columns: 1fr 1fr; }
+      .k1 li:nth-child(3), .k5 > li:nth-child(3) { border-left: 0; }
+      .k1 li:nth-child(n+3), .k5 > li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+      .k2 li:nth-child(3) { border-left: 0; padding-left: 0; }
+      .k2 li:nth-child(n+3) { border-top: 1px solid var(--rule-deep); }
+      .k3 { grid-template-columns: 1fr 1fr; }
+      .k3 .lead { grid-row: auto; grid-column: span 2; }
+      .k4 { grid-template-columns: 1fr 1fr; }
+      .p3 ul { grid-template-columns: repeat(3, 1fr); }
+      .p3 li:nth-child(4) { border-left: 0; }
+      .p3 li:nth-child(n+4) { border-top: 1px solid var(--rule); }
+      .p5 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .k1, .k2, .k4, .k5 { grid-template-columns: 1fr; }
+      .k1 li + li, .k5 > li + li { border-left: 0; border-top: 1px solid var(--rule); }
+      .k2 li, .k2 li + li { padding-left: 0; border-left: 0; }
+      .k2 li + li { border-top: 1px solid var(--rule-deep); }
+      .k3 { grid-template-columns: 1fr; }
+      .k3 .lead, .k3 .wide { grid-column: auto; }
+      .k3 .wide { display: block; }
+      .k3 .wide .num { margin-bottom: .6rem; }
+      .p2 { flex-direction: column; }
+      .p2 .p-label { padding: .7rem 1rem; border-right: 0; border-bottom: 1px solid var(--rule-deep); }
+      .p3 ul { grid-template-columns: 1fr 1fr; }
+      .p3 li:nth-child(n) { border-left: 0; border-top: 1px solid var(--rule); }
+      .p3 li:nth-child(2n) { border-left: 1px solid var(--rule); }
+      .p3 li:nth-child(-n+2) { border-top: 0; }
+      .p4 { grid-template-columns: 1fr; }
+      .p4 li { white-space: normal; }
+      .p5 ul { grid-template-columns: 1fr 1fr; }
+      .p5 li:nth-child(n) { border-left: 0; border-bottom: 1px solid var(--rule); }
+      .p5 li:nth-child(2n) { border-left: 1px solid var(--rule); }
+      .p5 li:nth-last-child(-n+2) { border-bottom: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .p2 ul { animation: none; flex-wrap: wrap; width: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1><span>LG Advisory · page de travail</span>Prototypes de l'accueil</h1>
+      <div class="tabs" role="tablist" aria-label="Sections à comparer">
+        <button class="tab" role="tab" id="tab-kpi" aria-controls="panel-kpi" aria-selected="true">Chiffres clés</button>
+        <button class="tab" role="tab" id="tab-presse" aria-controls="panel-presse" aria-selected="false" tabindex="-1">Ses analyses dans</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ================================================================
+         ONGLET 1 : CHIFFRES CLÉS
+         ================================================================ -->
+    <section class="panel" id="panel-kpi" role="tabpanel" aria-labelledby="tab-kpi">
+      <p class="intro">Cinq façons de présenter les quatre chiffres clés, posées comme sur l'accueil (à cheval sur la fin du hero vert).
+        Les textes sont ceux du site. La version actuelle : un panneau blanc à quatre colonnes, chiffre puis phrase.</p>
+
+      <!-- KPI 1 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">1</span><h2>Panneau actuel, étiquettes et listes</h2>
+          <p>Même panneau blanc, mais chaque chiffre reçoit une étiquette courte, et les métiers et les places deviennent des listes lisibles d'un coup d'œil au lieu d'une longue phrase.</p>
+        </div>
+        <div class="stage">
+          <div class="stage-hero"></div>
+          <div class="stage-body"><div class="overlap">
+            <ul class="k1">
+              <li><span class="kicker">Expérience</span><span class="num">40<small>ans</small></span>
+                <p class="lbl">de l'administration fiscale à la direction générale</p></li>
+              <li><span class="kicker">Métiers exercés</span><span class="num">4</span>
+                <ul class="list"><li>Inspecteur des finances publiques</li><li>Avocat fiscaliste</li><li>Directeur juridique et fiscal</li><li>Dirigeant</li></ul></li>
+              <li><span class="kicker">Places patrimoniales</span><span class="num">4</span>
+                <ul class="list"><li>France</li><li>Belgique</li><li>Luxembourg</li><li>Monaco</li></ul></li>
+              <li><span class="kicker">Publications</span><span class="num">42</span>
+                <p class="lbl">articles, tribunes, entretiens et interventions dans la presse spécialisée</p></li>
+            </ul>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- KPI 2 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">2</span><h2>Intégrés au vert</h2>
+          <p>Plus de carte blanche : les chiffres prolongent le hero, en laiton clair sur le vert, séparés par de fins filets. Plus sobre et plus « premium », mais le bloc perd l'effet de relief.</p>
+        </div>
+        <div class="stage">
+          <div class="stage-k2">
+            <ul class="k2">
+              <li><span class="num">40<small>ans</small></span><p class="lbl">d'expérience, de l'administration fiscale à la direction générale</p></li>
+              <li><span class="num">4</span><p class="lbl">métiers exercés&nbsp;: inspecteur des finances publiques, avocat fiscaliste, directeur juridique et fiscal, dirigeant</p></li>
+              <li><span class="num">4</span><p class="lbl">places patrimoniales maîtrisées&nbsp;: la France, la Belgique, le Luxembourg et Monaco</p></li>
+              <li><span class="num">42</span><p class="lbl">articles, tribunes, entretiens et interventions dans la presse spécialisée</p></li>
+            </ul>
+          </div>
+          <div class="stage-tail"></div>
+        </div>
+      </article>
+
+      <!-- KPI 3 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">3</span><h2>Bento, « 40 ans » en vedette</h2>
+          <p>Une hiérarchie assumée : les quarante ans d'expérience dans une grande tuile verte, les trois autres chiffres autour. Le regard sait par où commencer.</p>
+        </div>
+        <div class="stage">
+          <div class="stage-hero"></div>
+          <div class="stage-body"><div class="overlap">
+            <ul class="k3">
+              <li class="lead"><span class="num">40<small>ans</small></span><p class="lbl">d'expérience, de l'administration fiscale à la direction générale</p></li>
+              <li><span class="num">4</span><p class="lbl">métiers exercés&nbsp;: inspecteur des finances publiques, avocat fiscaliste, directeur juridique et fiscal, dirigeant</p></li>
+              <li><span class="num">4</span><p class="lbl">places patrimoniales maîtrisées&nbsp;: la France, la Belgique, le Luxembourg et Monaco</p></li>
+              <li class="wide"><span class="num">42</span><p class="lbl">articles, tribunes, entretiens et interventions dans la presse spécialisée</p></li>
+            </ul>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- KPI 4 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">4</span><h2>Chiffres en filigrane</h2>
+          <p>Quatre cartes séparées ; le chiffre devient un grand filigrane laiton, et un intitulé en Caslon porte le message. Plus graphique, plus éditorial.</p>
+        </div>
+        <div class="stage">
+          <div class="stage-hero"></div>
+          <div class="stage-body"><div class="overlap">
+            <ul class="k4">
+              <li><span class="ghost" aria-hidden="true">40</span><span class="kicker">40 ans</span><strong>d'expérience</strong><p class="lbl">de l'administration fiscale à la direction générale</p></li>
+              <li><span class="ghost" aria-hidden="true">4</span><span class="kicker">4 métiers</span><strong>exercés</strong><p class="lbl">inspecteur des finances publiques, avocat fiscaliste, directeur juridique et fiscal, dirigeant</p></li>
+              <li><span class="ghost" aria-hidden="true">4</span><span class="kicker">4 places</span><strong>patrimoniales maîtrisées</strong><p class="lbl">la France, la Belgique, le Luxembourg et Monaco</p></li>
+              <li><span class="ghost" aria-hidden="true">42</span><span class="kicker">42 publications</span><strong>dans la presse spécialisée</strong><p class="lbl">articles, tribunes, entretiens et interventions</p></li>
+            </ul>
+          </div></div>
+        </div>
+      </article>
+
+      <!-- KPI 5 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">5</span><h2>Chiffres cerclés et étiquettes</h2>
+          <p>Le chiffre dans un double cercle laiton (écho au monogramme), un intitulé court, et le détail en pastilles : les métiers et les pays se lisent comme des mots-clés.</p>
+        </div>
+        <div class="stage">
+          <div class="stage-hero"></div>
+          <div class="stage-body"><div class="overlap">
+            <ul class="k5">
+              <li><span class="ring"><span class="num">40<small>ans</small></span></span><strong>d'expérience</strong><p class="lbl">de l'administration fiscale à la direction générale</p></li>
+              <li><span class="ring"><span class="num">4</span></span><strong>métiers exercés</strong>
+                <ul class="chips"><li>Inspecteur des finances publiques</li><li>Avocat fiscaliste</li><li>Directeur juridique et fiscal</li><li>Dirigeant</li></ul></li>
+              <li><span class="ring"><span class="num">4</span></span><strong>places patrimoniales</strong>
+                <ul class="chips"><li>France</li><li>Belgique</li><li>Luxembourg</li><li>Monaco</li></ul></li>
+              <li><span class="ring"><span class="num">42</span></span><strong>publications</strong><p class="lbl">articles, tribunes, entretiens et interventions dans la presse spécialisée</p></li>
+            </ul>
+          </div></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================
+         ONGLET 2 : SES ANALYSES DANS
+         ================================================================ -->
+    <section class="panel" id="panel-presse" role="tabpanel" aria-labelledby="tab-presse" hidden>
+      <p class="intro">Cinq façons de présenter le bandeau presse, placé sous les chiffres clés. La version actuelle : une ligne grise
+        « Ses analyses dans » suivie des six titres en Caslon.</p>
+
+      <!-- PRESSE 1 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">1</span><h2>Centré entre deux filets</h2>
+          <p>L'intitulé encadré de filets, les titres centrés en dessous et séparés par des points laiton. Classique, net, équilibré sous le panneau des chiffres.</p>
+        </div>
+        <div class="stage stage-plain">
+          <div class="p1">
+            <p class="p-label">Ses analyses dans</p>
+            <ul><li>Décideurs Magazine</li><li>Gestion de Fortune</li><li>H24Finance</li><li>HubFinance</li><li>Patrimoine24</li><li>Radio Patrimoine</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRESSE 2 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">2</span><h2>Bandeau vert défilant</h2>
+          <p>Une bande verte où les titres défilent lentement en italique (pause au survol, défilement coupé si l'utilisateur limite les animations). Vivant, à réserver si on veut du mouvement.</p>
+        </div>
+        <div class="stage stage-plain">
+          <div class="p2">
+            <span class="p-label">Ses analyses dans</span>
+            <div class="track">
+              <ul>
+                <li>Décideurs Magazine</li><li>Gestion de Fortune</li><li>H24Finance</li><li>HubFinance</li><li>Patrimoine24</li><li>Radio Patrimoine</li>
+                <li aria-hidden="true">Décideurs Magazine</li><li aria-hidden="true">Gestion de Fortune</li><li aria-hidden="true">H24Finance</li><li aria-hidden="true">HubFinance</li><li aria-hidden="true">Patrimoine24</li><li aria-hidden="true">Radio Patrimoine</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRESSE 3 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">3</span><h2>Grille de cartouches</h2>
+          <p>Chaque titre dans sa case, comme un mur de logos, mais typographique. Très lisible ; chaque case pourrait plus tard devenir un vrai logo ou un lien filtré vers Publications.</p>
+        </div>
+        <div class="stage stage-plain">
+          <div class="p3">
+            <span class="kicker">Ses analyses dans</span>
+            <ul><li>Décideurs Magazine</li><li>Gestion de Fortune</li><li>H24Finance</li><li>HubFinance</li><li>Patrimoine24</li><li>Radio Patrimoine</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRESSE 4 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">4</span><h2>Grands titres en italique</h2>
+          <p>Les titres de presse en grand corps italique, séparés par des barres obliques laiton, comme une ligne de citation. Le bandeau devient un vrai moment de la page.</p>
+        </div>
+        <div class="stage stage-plain">
+          <div class="p4">
+            <span class="kicker">Ses analyses dans</span>
+            <ul><li>Décideurs Magazine</li><li>Gestion de Fortune</li><li>H24Finance</li><li>HubFinance</li><li>Patrimoine24</li><li>Radio Patrimoine</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRESSE 5 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">5</span><h2>Encadré avec accès aux publications</h2>
+          <p>Un encadré blanc : à gauche l'intitulé, le nombre de publications et un lien vers la page Publications ; à droite les six titres en grille. Le bandeau devient une porte d'entrée.</p>
+        </div>
+        <div class="stage stage-plain">
+          <div class="p5">
+            <div class="side">
+              <div><span class="kicker">Ses analyses dans</span><strong>la presse patrimoniale</strong></div>
+              <a href="publications.html">Voir les 42 publications →</a>
+            </div>
+            <ul><li>Décideurs Magazine</li><li>Gestion de Fortune</li><li>H24Finance</li><li>HubFinance</li><li>Patrimoine24</li><li>Radio Patrimoine</li></ul>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div style="height: 4rem"></div>
+
+  <script>
+    // Onglets accessibles ; l'onglet ouvert est gardé dans l'adresse (#presse)
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function ouvrir(tab, focus) {
+      tabs.forEach(t => {
+        const actif = t === tab;
+        t.setAttribute("aria-selected", actif);
+        t.tabIndex = actif ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !actif;
+      });
+      if (focus) tab.focus();
+      history.replaceState(null, "", tab.id === "tab-presse" ? "#presse" : "#kpi");
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => ouvrir(t));
+      t.addEventListener("keydown", e => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        ouvrir(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
+      });
+    });
+    if (location.hash === "#presse") ouvrir(tabs[1]);
+  </script>
+</body>
+</html>
