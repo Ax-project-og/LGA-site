@@ -120,6 +120,83 @@
     .chips li { font-size: .78rem; line-height: 1.3; padding: .3rem .6rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-soft); background: var(--ivory); }
 
     /* =====================================================================
+       KPI 6 : panneau actuel, contenu centré (format « 4 métiers exercés »)
+       ===================================================================== */
+    .k6 { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-top: 3px solid var(--brass); box-shadow: var(--shadow); text-align: center; }
+    .k6 li { padding: 2.25rem 1.5rem 2.4rem; display: flex; flex-direction: column; align-items: center; }
+    .k6 li + li { border-left: 1px solid var(--rule); }
+    .k6 .num { display: block; font-size: clamp(2.6rem, 4vw, 3.3rem); }
+    .k6 .num small { display: block; font-size: .36em; margin: .55rem 0 0; letter-spacing: .01em; }
+    .k6 .lbl { margin-top: .9rem; max-width: 15rem; }
+    .k6 .lbl::before { content: ""; display: block; width: 1.75rem; height: 1px; background: var(--brass); margin: 0 auto .9rem; }
+
+    /* =====================================================================
+       EXPERTISE : éléments communs
+       ===================================================================== */
+    .stage-x { padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2.75rem); }
+    .eyebrow { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.1rem; font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--brass-strong); }
+    .eyebrow::before { content: ""; width: 2.5rem; height: 1px; background: currentColor; }
+    .eyebrow.center { justify-content: center; }
+    .eyebrow.center::after { content: ""; width: 2.5rem; height: 1px; background: currentColor; }
+    .x-h2 { margin: 0; font: 400 clamp(1.9rem, 3.4vw, 2.6rem)/1.12 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
+    .x-h2 em { font-family: var(--serif-text); font-style: italic; font-size: .8em; color: var(--brass-strong); letter-spacing: -.02em; }
+    .x-h3 { margin: 0 0 .6rem; font: 400 1.25rem/1.3 var(--serif-text); color: var(--ink); }
+    .x-txt { color: var(--ink-soft); font-size: .975rem; line-height: 1.6; }
+    .x-lead { font: 400 clamp(1.2rem, 1.9vw, 1.45rem)/1.45 var(--serif-text); color: var(--ink); text-wrap: pretty; }
+    .ico { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--sand); color: var(--brass-strong); flex: none; }
+    .ico svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    .xcards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; counter-reset: x; }
+    .xcards > li { position: relative; counter-increment: x; background: var(--card); border: 1px solid var(--rule); padding: 2rem; }
+    .xcards > li::after { content: counter(x, decimal-leading-zero); position: absolute; top: 1.6rem; right: 1.75rem; font: 1.05rem var(--serif); color: var(--brass); }
+    .xcards .ico { margin-bottom: 1.3rem; }
+    .aud { display: grid; gap: 1rem; }
+    .aud li { padding-left: 1.1rem; border-left: 2px solid var(--brass); }
+    .aud .kicker { margin-bottom: .3rem; }
+
+    /* E1 : intro en deux temps */
+    .e1-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4.5rem; align-items: start; margin-bottom: 2.75rem; }
+    .e1-head .x-lead { margin-bottom: 1.5rem; }
+
+    /* E2 : les trois plans (diagramme) */
+    .e2-head { text-align: center; margin-bottom: 2.5rem; }
+    .e2-plans { display: grid; grid-template-columns: minmax(0, 23rem) 1fr; gap: 2rem 4rem; align-items: center; margin-bottom: 2.75rem; }
+    .venn { width: 100%; height: auto; display: block; }
+    .venn circle { fill: rgba(176, 141, 87, .1); stroke: var(--brass); stroke-width: 1; }
+    .venn .t { font: 15px var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; fill: var(--brass-strong); }
+    .venn .c { font: 17px "Libre Caslon Text", serif; fill: var(--deep); }
+    .e2-plans .x-lead { margin-bottom: 1.25rem; }
+    .e2-cards { grid-template-columns: repeat(4, 1fr); }
+    .e2-cards > li { padding: 1.6rem 1.4rem; }
+    .e2-cards .x-h3 { font-size: 1.12rem; }
+    .e2-cards .x-txt { font-size: .9rem; }
+
+    /* E3 : liste éditoriale */
+    .e3-head { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 4.5rem; align-items: end; margin-bottom: 2.5rem; }
+    .e3-head .x-lead { font-style: italic; border-left: 2px solid var(--brass); padding-left: 1.4rem; }
+    .e3-rows { border-top: 1px solid var(--ink); counter-reset: r; }
+    .e3-rows li { counter-increment: r; display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.4fr); gap: 1rem 2.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+    .e3-rows li::before { content: counter(r, decimal-leading-zero); font: 1.6rem/1 var(--serif); color: var(--brass); }
+    .e3-rows .x-h3 { margin: 0; font-size: 1.4rem; }
+    .e3-note { display: grid; grid-template-columns: auto 1fr; gap: .5rem 2rem; align-items: baseline; margin-top: 2rem; padding: 1.4rem 1.6rem; background: var(--sand); }
+
+    /* E4 : colonne de présentation + cartes en lignes */
+    .e4 { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 2.5rem 4.5rem; align-items: start; }
+    .e4-side .x-h2 { margin-bottom: 1.5rem; }
+    .e4-side .x-lead { margin-bottom: 1.75rem; }
+    .e4-list { display: grid; gap: 1rem; }
+    .e4-list li { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--brass); padding: 1.5rem 1.6rem; }
+
+    /* E5 : cartes + bandeau professionnels */
+    .e5-head { text-align: center; max-width: 46rem; margin: 0 auto 2.75rem; }
+    .e5-head .x-h2 { margin-bottom: 1.25rem; }
+    .e5-band { display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem 2.5rem; align-items: center; margin-top: 1.25rem; padding: 1.75rem 2rem; background: var(--deep); color: var(--on-deep); }
+    .e5-band .kicker { color: var(--brass-light); }
+    .e5-band strong { display: block; font: 400 1.35rem/1.25 var(--serif-text); margin-top: .35rem; }
+    .e5-band p { color: var(--on-deep-soft); font-size: .975rem; }
+    .e5-band a { justify-self: end; white-space: nowrap; font: 500 .95rem var(--sans); color: var(--deepest); background: var(--brass-light); padding: .85rem 1.3rem; text-decoration: none; border-radius: 2px; }
+    .chosen { font: 600 .68rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--card); background: var(--deep); padding: .3rem .55rem; border-radius: 2px; align-self: center; }
+
+    /* =====================================================================
        PRESSE 1 : centrée entre deux filets, séparateurs laiton
        ===================================================================== */
     .p1 { text-align: center; }
@@ -208,6 +285,25 @@
       .p5 li:nth-child(2n) { border-left: 1px solid var(--rule); }
       .p5 li:nth-last-child(-n+2) { border-bottom: 0; }
     }
+    @media (max-width: 900px) {
+      .k6 { grid-template-columns: 1fr 1fr; }
+      .k6 li:nth-child(3) { border-left: 0; }
+      .k6 li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+      .e1-head, .e2-plans, .e3-head, .e4 { grid-template-columns: 1fr; }
+      .e2-plans .venn { max-width: 20rem; margin: 0 auto; }
+      .e2-cards { grid-template-columns: 1fr 1fr; }
+      .e3-rows li { grid-template-columns: 3rem 1fr; }
+      .e3-rows li .x-txt { grid-column: 2; }
+      .e5-band { grid-template-columns: 1fr; }
+      .e5-band a { justify-self: start; }
+    }
+    @media (max-width: 560px) {
+      .k6 { grid-template-columns: 1fr; }
+      .k6 li + li { border-left: 0; border-top: 1px solid var(--rule); }
+      .xcards, .e2-cards { grid-template-columns: 1fr; }
+      .e3-note { grid-template-columns: 1fr; }
+      .e4-list li { grid-template-columns: 1fr; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .p2 ul { animation: none; flex-wrap: wrap; width: auto; }
     }
@@ -221,6 +317,7 @@
       <div class="tabs" role="tablist" aria-label="Sections à comparer">
         <button class="tab" role="tab" id="tab-kpi" aria-controls="panel-kpi" aria-selected="true">Chiffres clés</button>
         <button class="tab" role="tab" id="tab-presse" aria-controls="panel-presse" aria-selected="false" tabindex="-1">Ses analyses dans</button>
+        <button class="tab" role="tab" id="tab-expertise" aria-controls="panel-expertise" aria-selected="false" tabindex="-1">Expertise</button>
       </div>
     </div>
   </header>
@@ -334,6 +431,25 @@
           </div></div>
         </div>
       </article>
+
+      <!-- KPI 6 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">6</span><h2>Panneau actuel, chiffres centrés</h2>
+          <p>Le visuel du site (panneau blanc, filet laiton, quatre colonnes) avec le nouveau format « 4 métiers exercés », mais tout est centré : le chiffre, son intitulé dessous, un petit filet laiton, puis le détail.</p>
+        </div>
+        <div class="stage">
+          <div class="stage-hero"></div>
+          <div class="stage-body"><div class="overlap">
+            <ul class="k6">
+              <li><span class="num">40<small>ans</small></span><p class="lbl">d'expérience, de l'administration fiscale à la direction générale</p></li>
+              <li><span class="num">4<small>métiers exercés</small></span><p class="lbl">inspecteur des finances publiques, avocat fiscaliste, directeur juridique et fiscal, dirigeant</p></li>
+              <li><span class="num">4<small>places patrimoniales</small></span><p class="lbl">maîtrisées&nbsp;: la France, la Belgique, le Luxembourg et Monaco</p></li>
+              <li><span class="num">42<small>articles</small></span><p class="lbl">tribunes, entretiens et interventions dans la presse spécialisée</p></li>
+            </ul>
+          </div></div>
+        </div>
+      </article>
     </section>
 
     <!-- ================================================================
@@ -346,7 +462,7 @@
       <!-- PRESSE 1 -->
       <article class="proto">
         <div class="proto-head">
-          <span class="proto-num">1</span><h2>Centré entre deux filets</h2>
+          <span class="proto-num">1</span><h2>Centré entre deux filets</h2><span class="chosen">Retenu, en place sur l'accueil</span>
           <p>L'intitulé encadré de filets, les titres centrés en dessous et séparés par des points laiton. Classique, net, équilibré sous le panneau des chiffres.</p>
         </div>
         <div class="stage stage-plain">
@@ -421,12 +537,174 @@
         </div>
       </article>
     </section>
+
+    <!-- ================================================================
+         ONGLET 3 : EXPERTISE
+         ================================================================ -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-fisc" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M12 5.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M5 7l-3 7a3 3 0 0 0 6 0L5 7M19 7l-3 7a3 3 0 0 0 6 0l-3-7"/></symbol>
+      <symbol id="i-trans" viewBox="0 0 24 24"><path d="M12 21v-9M12 12l-4-3M12 14l4-3M8 9a4 4 0 1 1 3-6.7A4 4 0 1 1 17 8a3.5 3.5 0 0 1-1 2.5M8 9a3.5 3.5 0 0 0-1 6.5h10A3.5 3.5 0 0 0 16 10.5M8 21h8"/></symbol>
+      <symbol id="i-av" viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+      <symbol id="i-mob" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5"/></symbol>
+    </svg>
+
+    <section class="panel" id="panel-expertise" role="tabpanel" aria-labelledby="tab-expertise" hidden>
+      <p class="intro">Cinq structures pour la section Expertise. Aujourd'hui, le paragraphe « Un patrimoine se structure… » mêle trois idées
+        dans un seul bloc gris aligné en bas à droite du titre : le principe (droit, fiscalité, finance), les clients (familles et dirigeants)
+        et les professionnels accompagnés. Chaque variante les sépare et leur donne une place. Les textes du site sont repris tels quels,
+        seuls les intitulés « Familles et dirigeants » et « Professionnels du patrimoine » sont ajoutés.</p>
+
+      <!-- EXPERTISE 1 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">1</span><h2>Intro en deux temps</h2>
+          <p>La structure actuelle est conservée, mais le paragraphe est découpé : la phrase de principe devient une accroche en Caslon, et les deux publics (clients, professionnels) sont listés dessous avec un filet laiton.</p>
+        </div>
+        <div class="stage stage-x">
+          <div class="e1-head">
+            <div>
+              <p class="eyebrow">Expertise</p>
+              <h3 class="x-h2">Quatre domaines, <em>une seule vision</em> de votre patrimoine</h3>
+            </div>
+            <div>
+              <p class="x-lead">Un patrimoine se structure au croisement du droit, de la fiscalité et de la finance.</p>
+              <ul class="aud">
+                <li><span class="kicker">Familles et dirigeants</span><p class="x-txt">LG Advisory intervient sur ces trois plans à la fois.</p></li>
+                <li><span class="kicker">Professionnels du patrimoine</span><p class="x-txt">Appui technique et stratégique auprès des courtiers, family offices, agents, professionnels du droit et experts-comptables.</p></li>
+              </ul>
+            </div>
+          </div>
+          <ul class="xcards">
+            <li><span class="ico"><svg><use href="#i-fisc"/></svg></span><h4 class="x-h3">Fiscalité et droit du patrimoine</h4><p class="x-txt">Analyser l'impact fiscal de vos choix avant de les faire, avec le regard de quelqu'un qui a été inspecteur des finances publiques puis avocat fiscaliste.</p></li>
+            <li><span class="ico"><svg><use href="#i-trans"/></svg></span><h4 class="x-h3">Transmission et succession</h4><p class="x-txt">Anticiper la transmission entre générations, organiser donations et démembrements, et préserver l'équilibre familial autant que le patrimoine.</p></li>
+            <li><span class="ico"><svg><use href="#i-av"/></svg></span><h4 class="x-h3">Assurance-vie française et luxembourgeoise</h4><p class="x-txt">Choisir et structurer les contrats les plus adaptés, en s'appuyant sur une connaissance de l'intérieur des offres d'assurance-vie haut de gamme, en France comme au Luxembourg.</p></li>
+            <li><span class="ico"><svg><use href="#i-mob"/></svg></span><h4 class="x-h3">Mobilité internationale</h4><p class="x-txt">Accompagner les familles dont la vie ou le patrimoine dépasse les frontières&nbsp;: expatriation, retour en France, biens ou héritiers à l'étranger.</p></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- EXPERTISE 2 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">2</span><h2>Les trois plans en schéma</h2>
+          <p>La phrase de principe est illustrée : trois cercles (droit, fiscalité, finance) qui se croisent sur LG Advisory. Le texte s'appuie sur le schéma, puis les quatre domaines suivent sur une ligne, en cartes compactes.</p>
+        </div>
+        <div class="stage stage-x">
+          <div class="e2-head">
+            <p class="eyebrow center">Expertise</p>
+            <h3 class="x-h2">Quatre domaines, <em>une seule vision</em> de votre patrimoine</h3>
+          </div>
+          <div class="e2-plans">
+            <svg class="venn" viewBox="0 0 360 330" role="img" aria-label="Trois cercles qui se croisent : droit, fiscalité, finance ; LG Advisory au centre">
+              <circle cx="180" cy="112" r="92"/><circle cx="122" cy="212" r="92"/><circle cx="238" cy="212" r="92"/>
+              <text class="t" x="180" y="70" text-anchor="middle">Droit</text>
+              <text class="t" x="92" y="250" text-anchor="middle">Fiscalité</text>
+              <text class="t" x="268" y="250" text-anchor="middle">Finance</text>
+              <rect x="116" y="165" width="128" height="30" rx="14" fill="#F7F5EF" stroke="#B08D57" stroke-width="1"/>
+              <text class="c" x="180" y="186" text-anchor="middle">LG Advisory</text>
+            </svg>
+            <div>
+              <p class="x-lead">Un patrimoine se structure au croisement du droit, de la fiscalité et de la finance. LG Advisory intervient sur ces trois plans à la fois, pour des familles et des dirigeants.</p>
+              <ul class="aud">
+                <li><span class="kicker">Professionnels du patrimoine</span><p class="x-txt">Appui technique et stratégique auprès des courtiers, family offices, agents, professionnels du droit et experts-comptables.</p></li>
+              </ul>
+            </div>
+          </div>
+          <ul class="xcards e2-cards">
+            <li><span class="ico"><svg><use href="#i-fisc"/></svg></span><h4 class="x-h3">Fiscalité et droit du patrimoine</h4><p class="x-txt">Analyser l'impact fiscal de vos choix avant de les faire, avec le regard de quelqu'un qui a été inspecteur des finances publiques puis avocat fiscaliste.</p></li>
+            <li><span class="ico"><svg><use href="#i-trans"/></svg></span><h4 class="x-h3">Transmission et succession</h4><p class="x-txt">Anticiper la transmission entre générations, organiser donations et démembrements, et préserver l'équilibre familial autant que le patrimoine.</p></li>
+            <li><span class="ico"><svg><use href="#i-av"/></svg></span><h4 class="x-h3">Assurance-vie française et luxembourgeoise</h4><p class="x-txt">Choisir et structurer les contrats les plus adaptés, en s'appuyant sur une connaissance de l'intérieur des offres d'assurance-vie haut de gamme, en France comme au Luxembourg.</p></li>
+            <li><span class="ico"><svg><use href="#i-mob"/></svg></span><h4 class="x-h3">Mobilité internationale</h4><p class="x-txt">Accompagner les familles dont la vie ou le patrimoine dépasse les frontières&nbsp;: expatriation, retour en France, biens ou héritiers à l'étranger.</p></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- EXPERTISE 3 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">3</span><h2>Liste éditoriale</h2>
+          <p>Plus de cartes : la phrase de principe devient une citation en italique face au titre, les quatre domaines une liste numérotée à filets (titre à gauche, texte à droite), et les professionnels une note en pied de section.</p>
+        </div>
+        <div class="stage stage-x">
+          <div class="e3-head">
+            <div>
+              <p class="eyebrow">Expertise</p>
+              <h3 class="x-h2">Quatre domaines, <em>une seule vision</em> de votre patrimoine</h3>
+            </div>
+            <p class="x-lead">Un patrimoine se structure au croisement du droit, de la fiscalité et de la finance. LG Advisory intervient sur ces trois plans à la fois, pour des familles et des dirigeants.</p>
+          </div>
+          <ul class="e3-rows">
+            <li><h4 class="x-h3">Fiscalité et droit du patrimoine</h4><p class="x-txt">Analyser l'impact fiscal de vos choix avant de les faire, avec le regard de quelqu'un qui a été inspecteur des finances publiques puis avocat fiscaliste.</p></li>
+            <li><h4 class="x-h3">Transmission et succession</h4><p class="x-txt">Anticiper la transmission entre générations, organiser donations et démembrements, et préserver l'équilibre familial autant que le patrimoine.</p></li>
+            <li><h4 class="x-h3">Assurance-vie française et luxembourgeoise</h4><p class="x-txt">Choisir et structurer les contrats les plus adaptés, en s'appuyant sur une connaissance de l'intérieur des offres d'assurance-vie haut de gamme, en France comme au Luxembourg.</p></li>
+            <li><h4 class="x-h3">Mobilité internationale</h4><p class="x-txt">Accompagner les familles dont la vie ou le patrimoine dépasse les frontières&nbsp;: expatriation, retour en France, biens ou héritiers à l'étranger.</p></li>
+          </ul>
+          <div class="e3-note">
+            <span class="kicker">Professionnels du patrimoine</span>
+            <p class="x-txt">Appui technique et stratégique auprès des courtiers, family offices, agents, professionnels du droit et experts-comptables.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXPERTISE 4 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">4</span><h2>Colonne de présentation</h2>
+          <p>Deux colonnes, comme le Parcours : à gauche le titre, l'accroche et les deux publics (colonne qui peut rester fixe au défilement) ; à droite les quatre domaines empilés, icône à gauche, filet laiton.</p>
+        </div>
+        <div class="stage stage-x">
+          <div class="e4">
+            <div class="e4-side">
+              <p class="eyebrow">Expertise</p>
+              <h3 class="x-h2">Quatre domaines, <em>une seule vision</em> de votre patrimoine</h3>
+              <p class="x-lead">Un patrimoine se structure au croisement du droit, de la fiscalité et de la finance.</p>
+              <ul class="aud">
+                <li><span class="kicker">Familles et dirigeants</span><p class="x-txt">LG Advisory intervient sur ces trois plans à la fois.</p></li>
+                <li><span class="kicker">Professionnels du patrimoine</span><p class="x-txt">Appui technique et stratégique auprès des courtiers, family offices, agents, professionnels du droit et experts-comptables.</p></li>
+              </ul>
+            </div>
+            <ul class="e4-list">
+              <li><span class="ico"><svg><use href="#i-fisc"/></svg></span><div><h4 class="x-h3">Fiscalité et droit du patrimoine</h4><p class="x-txt">Analyser l'impact fiscal de vos choix avant de les faire, avec le regard de quelqu'un qui a été inspecteur des finances publiques puis avocat fiscaliste.</p></div></li>
+              <li><span class="ico"><svg><use href="#i-trans"/></svg></span><div><h4 class="x-h3">Transmission et succession</h4><p class="x-txt">Anticiper la transmission entre générations, organiser donations et démembrements, et préserver l'équilibre familial autant que le patrimoine.</p></div></li>
+              <li><span class="ico"><svg><use href="#i-av"/></svg></span><div><h4 class="x-h3">Assurance-vie française et luxembourgeoise</h4><p class="x-txt">Choisir et structurer les contrats les plus adaptés, en s'appuyant sur une connaissance de l'intérieur des offres d'assurance-vie haut de gamme, en France comme au Luxembourg.</p></div></li>
+              <li><span class="ico"><svg><use href="#i-mob"/></svg></span><div><h4 class="x-h3">Mobilité internationale</h4><p class="x-txt">Accompagner les familles dont la vie ou le patrimoine dépasse les frontières&nbsp;: expatriation, retour en France, biens ou héritiers à l'étranger.</p></div></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- EXPERTISE 5 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">5</span><h2>Cartes et bandeau pour les professionnels</h2>
+          <p>Titre et accroche centrés au-dessus des quatre cartes actuelles ; la phrase sur les professionnels sort du paragraphe pour devenir un bandeau vert sous les cartes, avec un bouton de contact. Chaque public a son message.</p>
+        </div>
+        <div class="stage stage-x">
+          <div class="e5-head">
+            <p class="eyebrow center">Expertise</p>
+            <h3 class="x-h2">Quatre domaines, <em>une seule vision</em> de votre patrimoine</h3>
+            <p class="x-lead">Un patrimoine se structure au croisement du droit, de la fiscalité et de la finance. LG Advisory intervient sur ces trois plans à la fois, pour des familles et des dirigeants.</p>
+          </div>
+          <ul class="xcards">
+            <li><span class="ico"><svg><use href="#i-fisc"/></svg></span><h4 class="x-h3">Fiscalité et droit du patrimoine</h4><p class="x-txt">Analyser l'impact fiscal de vos choix avant de les faire, avec le regard de quelqu'un qui a été inspecteur des finances publiques puis avocat fiscaliste.</p></li>
+            <li><span class="ico"><svg><use href="#i-trans"/></svg></span><h4 class="x-h3">Transmission et succession</h4><p class="x-txt">Anticiper la transmission entre générations, organiser donations et démembrements, et préserver l'équilibre familial autant que le patrimoine.</p></li>
+            <li><span class="ico"><svg><use href="#i-av"/></svg></span><h4 class="x-h3">Assurance-vie française et luxembourgeoise</h4><p class="x-txt">Choisir et structurer les contrats les plus adaptés, en s'appuyant sur une connaissance de l'intérieur des offres d'assurance-vie haut de gamme, en France comme au Luxembourg.</p></li>
+            <li><span class="ico"><svg><use href="#i-mob"/></svg></span><h4 class="x-h3">Mobilité internationale</h4><p class="x-txt">Accompagner les familles dont la vie ou le patrimoine dépasse les frontières&nbsp;: expatriation, retour en France, biens ou héritiers à l'étranger.</p></li>
+          </ul>
+          <div class="e5-band">
+            <div><span class="kicker">Vous êtes</span><strong>un professionnel du patrimoine</strong></div>
+            <p>Appui technique et stratégique auprès des courtiers, family offices, agents, professionnels du droit et experts-comptables.</p>
+            <a href="contact.html">Prendre contact →</a>
+          </div>
+        </div>
+      </article>
+    </section>
   </main>
 
   <div style="height: 4rem"></div>
 
   <script>
-    // Onglets accessibles ; l'onglet ouvert est gardé dans l'adresse (#presse)
+    // Onglets accessibles ; l'onglet ouvert est gardé dans l'adresse (#kpi, #presse, #expertise)
     const tabs = [...document.querySelectorAll('[role="tab"]')];
     function ouvrir(tab, focus) {
       tabs.forEach(t => {
@@ -436,7 +714,7 @@
         document.getElementById(t.getAttribute("aria-controls")).hidden = !actif;
       });
       if (focus) tab.focus();
-      history.replaceState(null, "", tab.id === "tab-presse" ? "#presse" : "#kpi");
+      history.replaceState(null, "", "#" + tab.id.replace("tab-", ""));
     }
     tabs.forEach((t, i) => {
       t.addEventListener("click", () => ouvrir(t));
@@ -445,7 +723,8 @@
         ouvrir(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
       });
     });
-    if (location.hash === "#presse") ouvrir(tabs[1]);
+    const depart = tabs.find(t => "#" + t.id.replace("tab-", "") === location.hash);
+    if (depart) ouvrir(depart);
   </script>
 </body>
 </html>

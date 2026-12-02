@@ -520,19 +520,28 @@
       .stats li + li { border-left: 0; border-top: 1px solid var(--rule); }
     }
 
+    /* Bandeau presse : intitulé entre deux filets, titres centrés séparés par des points laiton */
     .press {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem 2.5rem;
       padding: 2.75rem 0 0;
+      text-align: center;
     }
     .press-label {
-      font-size: .8rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin: 0 0 1.25rem;
+      font-size: .75rem;
       font-weight: 600;
-      letter-spacing: .16em;
+      letter-spacing: .2em;
       text-transform: uppercase;
-      color: var(--ink-soft);
+      color: var(--brass-strong);
+    }
+    .press-label::before,
+    .press-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
     }
     .press ul {
       list-style: none;
@@ -540,14 +549,19 @@
       padding: 0;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: .75rem 2.25rem;
+      justify-content: center;
+      gap: .5rem 0;
     }
     .press li {
       font-family: var(--serif-text);
-      font-size: 1.05rem;
-      color: var(--ink-soft);
+      font-size: 1.15rem;
+      color: var(--ink);
       white-space: nowrap;
+    }
+    .press li:not(:last-child)::after {
+      content: "·";
+      color: var(--brass);
+      margin: 0 1.1rem;
     }
 
     /* ---------- Sections ---------- */
@@ -1198,21 +1212,21 @@
             <span class="stat-label">d'expérience, de l'administration fiscale à la direction générale</span>
           </li>
           <li>
-            <span class="stat-value">4</span>
-            <span class="stat-label">métiers exercés&nbsp;: inspecteur des finances publiques, avocat fiscaliste, directeur juridique et fiscal, dirigeant</span>
+            <span class="stat-value">4<small>métiers exercés</small></span>
+            <span class="stat-label">inspecteur des finances publiques, avocat fiscaliste, directeur juridique et fiscal, dirigeant</span>
           </li>
           <li>
-            <span class="stat-value">4</span>
-            <span class="stat-label">places patrimoniales maîtrisées&nbsp;: la France, la Belgique, le Luxembourg et Monaco</span>
+            <span class="stat-value">4<small>places patrimoniales</small></span>
+            <span class="stat-label">maîtrisées&nbsp;: la France, la Belgique, le Luxembourg et Monaco</span>
           </li>
           <li>
-            <span class="stat-value">42</span>
-            <span class="stat-label">articles, tribunes, entretiens et interventions dans la presse spécialisée</span>
+            <span class="stat-value">42<small>articles</small></span>
+            <span class="stat-label">tribunes, entretiens et interventions dans la presse spécialisée</span>
           </li>
         </ul>
 
         <div class="press">
-          <span class="press-label">Ses analyses dans</span>
+          <p class="press-label">Ses analyses dans</p>
           <ul>
             <li>Décideurs Magazine</li>
             <li>Gestion de Fortune</li>
