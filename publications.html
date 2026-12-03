@@ -638,9 +638,9 @@
     .view svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 1.4; }
 
     /* Liste : frise des années + publications.
-       Fond sable pour la zone de liste ; chaque année est une carte blanche. */
+       Même fond crème que le reste de la page (le sable créait une rupture sous les filtres) ; chaque publication est une carte blanche. */
     .archive {
-      background: var(--sand);
+      background: var(--ivory);
       padding: clamp(3rem, 6vw, 4.5rem) 0 var(--section);
     }
     .archive-grid {
@@ -971,7 +971,7 @@
         overflow-y: hidden;
         margin: 0 calc(var(--gutter) * -1);
         padding: .6rem var(--gutter);
-        background: color-mix(in srgb, var(--sand) 94%, transparent);
+        background: color-mix(in srgb, var(--ivory) 94%, transparent);
         -webkit-backdrop-filter: blur(8px);
         backdrop-filter: blur(8px);
         border-bottom: 1px solid var(--rule);
