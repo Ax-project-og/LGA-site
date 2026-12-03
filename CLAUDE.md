@@ -41,7 +41,7 @@ Ce fichier guide Claude Code sur ce dépôt. C'est une ébauche : à enrichir au
 - `LG article scan/` : PDF scannés d'origine (non publiés), renommés `AAAA-revue-sujet[-n].pdf` ; `_correspondance.tsv` garde les noms d'origine.
   Ajouter un article : scanner, renommer, exporter les JPEG, écrire la source, lancer le script.
 - `test.html` : page de travail (non publiée, dans `.assetsignore`) comparant 6 pistes d'encadrés pour la liste des publications.
-- `prototypes.html` : page de travail (non publiée) à onglets : 6 variantes des chiffres clés, 5 du bandeau « Ses analyses dans » (la 1 est appliquée à l’accueil le 02/12/2026) , 5 structures pour la section Expertise et 5 visuels pour la Démarche. Pas d’autre décision.
+- `prototypes.html` : page de travail (non publiée) à onglets : 6 variantes des chiffres clés, 5 du bandeau « Ses analyses dans » (la 1 est appliquée à l’accueil le 02/12/2026), 5 structures pour la section Expertise et 5 visuels pour la Démarche. Pas d’autre décision.
 - `portrait.jpg` : photo de Laurent Gayet (paysage 1772×1182, remplacée le 29/11/2026), recadrée en 4:5 dans le hero (`object-position: 57% 50%`)
   ; `portrait-vignette.jpg` (168 px, recadrée sur le visage) pour la signature du Parcours.
 - `og-image.jpg` : image de partage 1200×630 (titre du hero + photo), référencée par `og:image` sur l'accueil et Publications.
