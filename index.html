@@ -535,10 +535,44 @@
       .stats li + li { border-left: 0; border-top: 1px solid var(--rule); }
     }
 
-    /* Bandeau presse : intitulé entre deux filets, titres centrés séparés par des points laiton */
+    /* Bandeau presse : intitulé entre deux filets, titres qui défilent, séparés par des points laiton.
+       Chaque titre mène aux publications filtrées sur la revue (?revue=…). La liste est doublée
+       (copie aria-hidden) pour une boucle sans à-coup ; pause au survol et au clavier. */
     .press {
       padding: 2.75rem 0 0;
       text-align: center;
+    }
+    .press-track {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .press-reel {
+      display: flex;
+      width: max-content;
+      animation: press-defile 76s linear infinite;
+    }
+    .press-track:hover .press-reel,
+    .press-track:focus-within .press-reel { animation-play-state: paused; }
+    @keyframes press-defile { to { transform: translateX(-50%); } }
+    .press a {
+      color: inherit;
+      text-decoration: none;
+      background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+      transition: color .25s, background-size .35s var(--ease);
+    }
+    .press a:hover,
+    .press a:focus-visible {
+      color: var(--brass-strong);
+      background-size: 100% 1px;
+    }
+    .press a:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      .press-track { -webkit-mask-image: none; mask-image: none; }
+      .press-reel { animation: none; width: auto; justify-content: center; }
+      .press-reel ul[aria-hidden] { display: none; }
+      .press-reel ul { flex-wrap: wrap; justify-content: center; }
+      .press-reel li:last-child::after { content: none; }
     }
     .press-label {
       display: flex;
@@ -563,8 +597,6 @@
       margin: 0;
       padding: 0;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
       gap: .5rem 0;
     }
     .press li {
@@ -572,11 +604,12 @@
       font-size: 1.15rem;
       color: var(--ink);
       white-space: nowrap;
+      padding: .2rem 0;
     }
-    .press li:not(:last-child)::after {
+    .press li::after {
       content: "·";
       color: var(--brass);
-      margin: 0 1.1rem;
+      margin: 0 1.4rem;
     }
 
     /* ---------- Sections ---------- */
@@ -599,67 +632,111 @@
       .section-head { grid-template-columns: 1fr; }
     }
 
-    /* Expertise : liste éditoriale (prototype Expertise 3). La phrase de principe en citation
-       face au titre, les domaines en lignes numérotées, les professionnels en note de pied.
-       L'ancienne version (cartes 2×2 avec icônes) est sauvegardée dans prototypes.html. */
+    /* Expertise : intro en deux temps (prototype Expertise 1). La phrase de principe en accroche,
+       puis les deux publics avec leur intitulé ; cartes 2×2 avec icônes dessous.
+       Les autres structures (dont la version d'origine) sont dans prototypes.html. */
+    .section-head.section-head-top { align-items: start; }
     /* Préfixe .section-head : doit l'emporter sur « .section-head p:not(.eyebrow) » */
     .section-head p.expertise-lead {
-      font-family: var(--serif-italic);
-      font-style: italic;
+      font-family: var(--serif-text);
       font-size: clamp(1.2rem, 1.9vw, 1.45rem);
       line-height: 1.45;
       color: var(--ink);
       max-width: none;
-      border-left: 2px solid var(--brass);
-      padding-left: 1.4rem;
+      margin-bottom: 1.5rem;
     }
-    .expertise-list {
+    .audiences {
       list-style: none;
       margin: 0;
       padding: 0;
-      border-top: 1px solid var(--ink);
-      counter-reset: exp;
-    }
-    .expertise-list li {
-      counter-increment: exp;
       display: grid;
-      grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.4fr);
-      gap: 1rem 2.5rem;
-      align-items: baseline;
-      padding: clamp(1.5rem, 2.6vw, 2rem) 0;
-      border-bottom: 1px solid var(--rule);
+      gap: 1rem;
     }
-    .expertise-list li::before {
-      content: counter(exp, decimal-leading-zero);
-      font-family: var(--serif);
-      font-size: 1.6rem;
-      line-height: 1;
-      color: var(--brass);
+    .audiences li {
+      padding-left: 1.1rem;
+      border-left: 2px solid var(--brass);
     }
-    .expertise-list h3 { margin: 0; font-size: 1.4rem; }
-    .expertise-list p { color: var(--ink-soft); }
-    .nowrap { white-space: nowrap; }
-    .expertise-note {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: .5rem 2rem;
-      align-items: baseline;
-      margin-top: 2rem;
-      padding: 1.4rem 1.6rem;
-      background: var(--sand);
-    }
-    .expertise-note .note-label {
+    .audience-label {
+      display: block;
+      margin-bottom: .3rem;
       font-size: .75rem;
       font-weight: 600;
       letter-spacing: .16em;
       text-transform: uppercase;
       color: var(--brass-strong);
     }
-    .expertise-note p { color: var(--ink-soft); }
+    .section-head .audiences p { font-size: 1rem; max-width: none; }
+    .expertise-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      counter-reset: exp;
+    }
+    .expertise-list li {
+      position: relative;
+      counter-increment: exp;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      padding: clamp(1.75rem, 3vw, 2.6rem);
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+    }
+    .expertise-list li::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      right: -1px;
+      top: -1px;
+      height: 3px;
+      background: var(--brass);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .45s var(--ease);
+    }
+    .expertise-list li::after {
+      content: counter(exp, decimal-leading-zero);
+      position: absolute;
+      top: clamp(1.5rem, 3vw, 2.25rem);
+      right: clamp(1.5rem, 3vw, 2.4rem);
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--brass);
+      opacity: .8;
+    }
+    /* Second sélecteur : .js .reveal.is-in annulait le soulèvement au survol */
+    .expertise-list li:hover,
+    .js .expertise-list li.reveal.is-in:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: transparent;
+    }
+    .expertise-list li:hover::before { transform: scaleX(1); }
+    .icon {
+      display: grid;
+      place-items: center;
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 50%;
+      background: var(--sand);
+      color: var(--brass-strong);
+      margin-bottom: 1.6rem;
+    }
+    .icon svg {
+      width: 1.6rem;
+      height: 1.6rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .expertise-list h3 { margin-bottom: .75rem; }
+    .expertise-list p { color: var(--ink-soft); }
+    .nowrap { white-space: nowrap; }
     @media (max-width: 800px) {
-      .expertise-list li { grid-template-columns: 2.5rem 1fr; column-gap: 1.25rem; }
-      .expertise-list li p { grid-column: 2; }
-      .expertise-note { grid-template-columns: 1fr; }
+      .expertise-list { grid-template-columns: 1fr; }
     }
 
     /* Démarche */
@@ -1232,14 +1309,43 @@
 
         <div class="press">
           <p class="press-label">Ses analyses dans</p>
-          <ul>
-            <li>Décideurs Magazine</li>
-            <li>Gestion de Fortune</li>
-            <li>H24Finance</li>
-            <li>HubFinance</li>
-            <li>Patrimoine24</li>
-            <li>Radio Patrimoine</li>
-          </ul>
+          <div class="press-track">
+            <div class="press-reel">
+              <ul>
+                <li><a href="publications.html?revue=D%C3%A9cideurs%20Magazine">Décideurs Magazine</a></li>
+                <li><a href="publications.html?revue=Gestion%20de%20Fortune">Gestion de Fortune</a></li>
+                <li><a href="publications.html?revue=H24Finance">H24Finance</a></li>
+                <li><a href="publications.html?revue=HubFinance">HubFinance</a></li>
+                <li><a href="publications.html?revue=Patrimoine24">Patrimoine24</a></li>
+                <li><a href="publications.html?revue=Radio%20Patrimoine">Radio Patrimoine</a></li>
+              </ul>
+              <!-- Copies pour la boucle du défilement (2 listes = 50 % du ruban, assez long même sur très grand écran) : masquées aux lecteurs d'écran et au clavier -->
+              <ul aria-hidden="true">
+                <li><a href="publications.html?revue=D%C3%A9cideurs%20Magazine" tabindex="-1">Décideurs Magazine</a></li>
+                <li><a href="publications.html?revue=Gestion%20de%20Fortune" tabindex="-1">Gestion de Fortune</a></li>
+                <li><a href="publications.html?revue=H24Finance" tabindex="-1">H24Finance</a></li>
+                <li><a href="publications.html?revue=HubFinance" tabindex="-1">HubFinance</a></li>
+                <li><a href="publications.html?revue=Patrimoine24" tabindex="-1">Patrimoine24</a></li>
+                <li><a href="publications.html?revue=Radio%20Patrimoine" tabindex="-1">Radio Patrimoine</a></li>
+              </ul>
+              <ul aria-hidden="true">
+                <li><a href="publications.html?revue=D%C3%A9cideurs%20Magazine" tabindex="-1">Décideurs Magazine</a></li>
+                <li><a href="publications.html?revue=Gestion%20de%20Fortune" tabindex="-1">Gestion de Fortune</a></li>
+                <li><a href="publications.html?revue=H24Finance" tabindex="-1">H24Finance</a></li>
+                <li><a href="publications.html?revue=HubFinance" tabindex="-1">HubFinance</a></li>
+                <li><a href="publications.html?revue=Patrimoine24" tabindex="-1">Patrimoine24</a></li>
+                <li><a href="publications.html?revue=Radio%20Patrimoine" tabindex="-1">Radio Patrimoine</a></li>
+              </ul>
+              <ul aria-hidden="true">
+                <li><a href="publications.html?revue=D%C3%A9cideurs%20Magazine" tabindex="-1">Décideurs Magazine</a></li>
+                <li><a href="publications.html?revue=Gestion%20de%20Fortune" tabindex="-1">Gestion de Fortune</a></li>
+                <li><a href="publications.html?revue=H24Finance" tabindex="-1">H24Finance</a></li>
+                <li><a href="publications.html?revue=HubFinance" tabindex="-1">HubFinance</a></li>
+                <li><a href="publications.html?revue=Patrimoine24" tabindex="-1">Patrimoine24</a></li>
+                <li><a href="publications.html?revue=Radio%20Patrimoine" tabindex="-1">Radio Patrimoine</a></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1247,40 +1353,50 @@
     <!-- ================= EXPERTISE ================= -->
     <section class="section" id="expertise">
       <div class="wrap">
-        <div class="section-head reveal">
+        <div class="section-head section-head-top reveal">
           <div>
             <p class="eyebrow">Expertise</p>
             <h2>Quatre domaines, <em>une seule vision</em> de votre patrimoine</h2>
           </div>
-          <p class="expertise-lead">
-            Un patrimoine se structure au croisement du droit, de la fiscalité et de la finance.
-            LG Advisory intervient sur ces trois plans à la fois, pour des familles et des dirigeants.
-          </p>
+          <div class="expertise-intro">
+            <p class="expertise-lead">Un patrimoine se structure au croisement du droit, de la fiscalité et de la finance.</p>
+            <ul class="audiences">
+              <li><span class="audience-label">Familles et dirigeants</span><p>LG Advisory intervient sur ces trois plans à la fois.</p></li>
+              <li><span class="audience-label">Professionnels du patrimoine</span><p>Appui technique et stratégique auprès des courtiers, family offices, agents, professionnels du droit et experts-comptables.</p></li>
+            </ul>
+          </div>
         </div>
 
         <ul class="expertise-list">
           <li class="reveal">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M12 5.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M5 7l-3 7a3 3 0 0 0 6 0L5 7M19 7l-3 7a3 3 0 0 0 6 0l-3-7"/></svg>
+            </span>
             <h3>Fiscalité et droit du patrimoine</h3>
             <p>Analyser l'impact fiscal de vos choix avant de les faire, avec le regard de quelqu'un qui a été inspecteur des finances publiques puis avocat fiscaliste.</p>
           </li>
-          <li class="reveal" style="--d:.06s">
+          <li class="reveal" style="--d:.08s">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12l-4-3M12 14l4-3M8 9a4 4 0 1 1 3-6.7A4 4 0 1 1 17 8a3.5 3.5 0 0 1-1 2.5M8 9a3.5 3.5 0 0 0-1 6.5h10A3.5 3.5 0 0 0 16 10.5M8 21h8"/></svg>
+            </span>
             <h3>Transmission et succession</h3>
             <p>Anticiper la transmission entre générations, organiser donations et démembrements, et préserver l'équilibre familial autant que le patrimoine.</p>
           </li>
-          <li class="reveal" style="--d:.12s">
+          <li class="reveal">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+            </span>
             <h3><span class="nowrap">Assurance-vie</span> française et luxembourgeoise</h3>
             <p>Choisir et structurer les contrats les plus adaptés, en s'appuyant sur une connaissance de l'intérieur des offres d'assurance-vie haut de gamme, en France comme au Luxembourg.</p>
           </li>
-          <li class="reveal" style="--d:.18s">
+          <li class="reveal" style="--d:.08s">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5"/></svg>
+            </span>
             <h3>Mobilité internationale</h3>
             <p>Accompagner les familles dont la vie ou le patrimoine dépasse les frontières&nbsp;: expatriation, retour en France, biens ou héritiers à l'étranger.</p>
           </li>
         </ul>
-
-        <div class="expertise-note reveal">
-          <span class="note-label">Professionnels du patrimoine</span>
-          <p>Appui technique et stratégique auprès des courtiers, family offices, agents, professionnels du droit et experts-comptables.</p>
-        </div>
       </div>
     </section>
 
