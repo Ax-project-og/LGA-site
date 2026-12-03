@@ -680,13 +680,14 @@
       counter-increment: exp;
       background: var(--card);
       border: 1px solid var(--rule);
+      border-left: 3px solid var(--brass); /* filet laiton à gauche (comme le prototype Expertise 4) */
       padding: clamp(1.75rem, 3vw, 2.6rem);
       transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
     }
     .expertise-list li::before {
       content: "";
       position: absolute;
-      left: -1px;
+      left: -3px;
       right: -1px;
       top: -1px;
       height: 3px;
@@ -711,6 +712,7 @@
       transform: translateY(-4px);
       box-shadow: var(--shadow);
       border-color: transparent;
+      border-left-color: var(--brass);
     }
     .expertise-list li:hover::before { transform: scaleX(1); }
     .icon {

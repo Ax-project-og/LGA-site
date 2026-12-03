@@ -149,6 +149,7 @@
     .xcards > li { position: relative; counter-increment: x; background: var(--card); border: 1px solid var(--rule); padding: 2rem; }
     .xcards > li::after { content: counter(x, decimal-leading-zero); position: absolute; top: 1.6rem; right: 1.75rem; font: 1.05rem var(--serif); color: var(--brass); }
     .xcards .ico { margin-bottom: 1.3rem; }
+    .xcards-brass > li { border-left: 3px solid var(--brass); }
     .aud { display: grid; gap: 1rem; }
     .aud li { padding-left: 1.1rem; border-left: 2px solid var(--brass); }
     .aud .kicker { margin-bottom: .3rem; }
@@ -173,8 +174,8 @@
     /* E3 : liste éditoriale */
     .e3-head { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 4.5rem; align-items: end; margin-bottom: 2.5rem; }
     .e3-head .x-lead { font-style: italic; border-left: 2px solid var(--brass); padding-left: 1.4rem; }
-    .e3-rows { border-top: 1px solid var(--ink); counter-reset: r; }
-    .e3-rows li { counter-increment: r; display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.4fr); gap: 1rem 2.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+    .e3-rows { display: grid; gap: .75rem; counter-reset: r; }
+    .e3-rows li { counter-increment: r; display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.4fr); gap: 1rem 2.5rem; padding: 1.6rem 1.75rem; background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--brass); align-items: baseline; }
     .e3-rows li::before { content: counter(r, decimal-leading-zero); font: 1.6rem/1 var(--serif); color: var(--brass); }
     .e3-rows .x-h3 { margin: 0; font-size: 1.4rem; }
     .e3-note { display: grid; grid-template-columns: auto 1fr; gap: .5rem 2rem; align-items: baseline; margin-top: 2rem; padding: 1.4rem 1.6rem; background: var(--sand); }
@@ -678,7 +679,7 @@
               </ul>
             </div>
           </div>
-          <ul class="xcards">
+          <ul class="xcards xcards-brass">
             <li><span class="ico"><svg><use href="#i-fisc"/></svg></span><h4 class="x-h3">Fiscalité et droit du patrimoine</h4><p class="x-txt">Analyser l'impact fiscal de vos choix avant de les faire, avec le regard de quelqu'un qui a été inspecteur des finances publiques puis avocat fiscaliste.</p></li>
             <li><span class="ico"><svg><use href="#i-trans"/></svg></span><h4 class="x-h3">Transmission et succession</h4><p class="x-txt">Anticiper la transmission entre générations, organiser donations et démembrements, et préserver l'équilibre familial autant que le patrimoine.</p></li>
             <li><span class="ico"><svg><use href="#i-av"/></svg></span><h4 class="x-h3">Assurance-vie française et luxembourgeoise</h4><p class="x-txt">Choisir et structurer les contrats les plus adaptés, en s'appuyant sur une connaissance de l'intérieur des offres d'assurance-vie haut de gamme, en France comme au Luxembourg.</p></li>
@@ -727,7 +728,7 @@
       <article class="proto">
         <div class="proto-head">
           <span class="proto-num">3</span><h2>Liste éditoriale</h2>
-          <p>Plus de cartes : la phrase de principe devient une citation en italique face au titre, les quatre domaines une liste numérotée à filets (titre à gauche, texte à droite), et les professionnels une note en pied de section.</p>
+          <p>La phrase de principe devient une citation en italique face au titre, les quatre domaines des bandeaux blancs numérotés à filet laiton (titre à gauche, texte à droite), et les professionnels une note en pied de section.</p>
         </div>
         <div class="stage stage-x">
           <div class="e3-head">
