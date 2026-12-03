@@ -36,7 +36,7 @@
     .top-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding: 1rem 0; }
     .top h1 { margin: 0; font: 400 1.35rem/1.2 var(--serif-text); }
     .top h1 span { display: block; font: 600 .7rem/1.4 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--brass-light); }
-    .tabs { display: flex; gap: .4rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
     .tab { font: 500 .95rem var(--sans); color: var(--on-deep); background: transparent; border: 1px solid var(--rule-deep); padding: .6rem 1.1rem; border-radius: 2px; cursor: pointer; }
     .tab[aria-selected="true"] { background: var(--brass-light); color: var(--deepest); border-color: var(--brass-light); }
     .tab:focus-visible, .proto-head a:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 3px; }
@@ -194,6 +194,65 @@
     .e5-band strong { display: block; font: 400 1.35rem/1.25 var(--serif-text); margin-top: .35rem; }
     .e5-band p { color: var(--on-deep-soft); font-size: .975rem; }
     .e5-band a { justify-self: end; white-space: nowrap; font: 500 .95rem var(--sans); color: var(--deepest); background: var(--brass-light); padding: .85rem 1.3rem; text-decoration: none; border-radius: 2px; }
+    /* =====================================================================
+       DÉMARCHE : éléments communs
+       ===================================================================== */
+    .stage-sand { background: var(--sand); }
+    .d1, .d2, .d3-steps, .d4, .d5 { list-style: none; margin: 0; padding: 0; }
+    .d-head { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 4.5rem; align-items: end; margin-bottom: 2.75rem; }
+
+    /* D1 : frise horizontale */
+    .d1-head { text-align: center; max-width: 44rem; margin: 0 auto 3rem; }
+    .d1-head .x-h2 { margin-bottom: 1.1rem; }
+    .d1 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; position: relative; counter-reset: d; }
+    .d1::before { content: ""; position: absolute; top: 1.75rem; left: 16.66%; right: 16.66%; height: 1px; background: var(--brass); }
+    .d1 li { counter-increment: d; position: relative; text-align: center; }
+    .d1 li::before { content: counter(d, decimal-leading-zero); display: grid; place-items: center; width: 3.5rem; height: 3.5rem; margin: 0 auto 1.5rem; border-radius: 50%; background: var(--deep); color: var(--brass-light); font: 1.3rem/1 var(--serif); box-shadow: 0 0 0 7px var(--sand); position: relative; }
+    .d1 .kicker { margin-bottom: .4rem; }
+    .d1 .x-txt { max-width: 21rem; margin: 0 auto; }
+
+    /* D2 : escalier ascendant */
+    .d2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: start; counter-reset: d; }
+    .d2 li { counter-increment: d; background: var(--card); box-shadow: var(--shadow); border-top: 3px solid var(--brass); padding: 2rem 1.9rem 2.2rem; }
+    .d2 li:nth-child(1) { margin-top: 6rem; }
+    .d2 li:nth-child(2) { margin-top: 3rem; }
+    .d2 li::before { content: counter(d, decimal-leading-zero); display: block; font: 3.25rem/1 var(--serif); color: var(--brass); margin-bottom: 1.4rem; }
+    .d2 .kicker { margin-bottom: .45rem; }
+
+    /* D3 : colonne + frise verticale */
+    .d3 { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2.5rem 4.5rem; align-items: start; }
+    .d3-side .x-h2 { margin-bottom: 1.6rem; }
+    .d3-side .x-lead { font-style: italic; border-left: 2px solid var(--brass); padding-left: 1.4rem; }
+    .d3-steps { counter-reset: d; }
+    .d3-steps li { counter-increment: d; position: relative; padding: 0 0 2.25rem 4.75rem; }
+    .d3-steps li:last-child { padding-bottom: 0; }
+    .d3-steps li::before { content: counter(d, decimal-leading-zero); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--card); border: 1px solid var(--brass); color: var(--brass-strong); font: 1.2rem/1 var(--serif); z-index: 1; }
+    .d3-steps li:not(:last-child)::after { content: ""; position: absolute; left: 1.625rem; top: 3.25rem; bottom: 0; width: 1px; background: var(--brass); opacity: .5; }
+    .d3-steps .kicker { padding-top: .2rem; margin-bottom: .35rem; }
+    .d3-steps .card { background: var(--card); padding: 1.5rem 1.6rem; box-shadow: var(--shadow); margin-top: .8rem; }
+
+    /* D4 : bande verte, numéros détourés */
+    .stage-deep { background: var(--deep); color: var(--on-deep); }
+    .stage-deep .x-h2 { color: var(--on-deep); }
+    .stage-deep .x-h2 em, .stage-deep .eyebrow, .stage-deep .kicker { color: var(--brass-light); }
+    .stage-deep .x-txt { color: var(--on-deep-soft); }
+    .stage-deep .x-h3 { color: var(--on-deep); }
+    .d4 { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule-deep); counter-reset: d; }
+    .d4 li { counter-increment: d; position: relative; padding: 2.25rem 2rem 0; }
+    .d4 li:first-child { padding-left: 0; }
+    .d4 li + li { border-left: 1px solid var(--rule-deep); }
+    .d4 li::before { content: counter(d, decimal-leading-zero); display: block; font: 4.75rem/1 var(--serif); color: transparent; -webkit-text-stroke: 1px var(--brass-light); margin-bottom: 1.25rem; }
+    .d4 li + li::after { content: "\2192"; position: absolute; left: 0; top: 4.6rem; transform: translate(-50%, -50%); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--deep); border: 1px solid var(--rule-deep); color: var(--brass-light); font: 500 1rem/1 var(--sans); }
+    .d4 .kicker { margin-bottom: .4rem; }
+
+    /* D5 : les trois verbes en titre */
+    .d5 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; counter-reset: d; }
+    .d5 li { counter-increment: d; }
+    .d5 .verb { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; font: 400 clamp(1.7rem, 2.9vw, 2.4rem)/1.1 var(--serif); color: var(--deep); padding-bottom: 1rem; border-bottom: 1px solid var(--brass); margin: 0 0 1.25rem; }
+    .d5 li:not(:last-child) .verb::after { content: "\2192"; font: 400 1.3rem/1 var(--sans); color: var(--brass); }
+    .d5 .sub { display: block; margin-bottom: .5rem; font: 400 1.15rem/1.3 var(--serif-text); color: var(--ink); }
+    .d5 .sub::before { content: counter(d, decimal-leading-zero) "\00a0·\00a0"; color: var(--brass-strong); font-family: var(--serif); }
+
     .chosen { font: 600 .68rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--card); background: var(--deep); padding: .3rem .55rem; border-radius: 2px; align-self: center; }
 
     /* =====================================================================
@@ -296,6 +355,26 @@
       .e3-rows li .x-txt { grid-column: 2; }
       .e5-band { grid-template-columns: 1fr; }
       .e5-band a { justify-self: start; }
+      .d-head, .d3 { grid-template-columns: 1fr; }
+      .d2 { grid-template-columns: 1fr; }
+      .d2 li:nth-child(n) { margin-top: 0; }
+      .d2 li { display: grid; grid-template-columns: 4rem 1fr; column-gap: .75rem; }
+      .d2 li::before { grid-row: span 3; font-size: 2.5rem; margin: 0; }
+      .d4 { grid-template-columns: 1fr; }
+      .d4 li, .d4 li:first-child { padding: 1.75rem 0; display: grid; grid-template-columns: 5rem 1fr; column-gap: 1rem; }
+      .d4 li::before { grid-row: span 3; font-size: 3.5rem; margin: 0; }
+      .d4 li + li { border-left: 0; border-top: 1px solid var(--rule-deep); }
+      .d4 li + li::after { left: 1.75rem; top: 0; transform: translate(-50%, -50%) rotate(90deg); }
+      .d5 { grid-template-columns: 1fr; }
+      .d5 li:not(:last-child) .verb::after { transform: rotate(90deg); }
+    }
+    @media (max-width: 700px) {
+      .d1 { grid-template-columns: 1fr; gap: 2rem; }
+      .d1::before { display: none; }
+      .d1 li:not(:last-child)::after { content: ""; position: absolute; left: 1.75rem; top: 3.5rem; bottom: -2rem; width: 1px; background: var(--brass); }
+      .d1 li { text-align: left; padding-left: 5rem; }
+      .d1 li::before { position: absolute; left: 0; top: 0; margin: 0; }
+      .d1 .x-txt { margin: 0; }
     }
     @media (max-width: 560px) {
       .k6 { grid-template-columns: 1fr; }
@@ -318,6 +397,7 @@
         <button class="tab" role="tab" id="tab-kpi" aria-controls="panel-kpi" aria-selected="true">Chiffres clés</button>
         <button class="tab" role="tab" id="tab-presse" aria-controls="panel-presse" aria-selected="false" tabindex="-1">Ses analyses dans</button>
         <button class="tab" role="tab" id="tab-expertise" aria-controls="panel-expertise" aria-selected="false" tabindex="-1">Expertise</button>
+        <button class="tab" role="tab" id="tab-demarche" aria-controls="panel-demarche" aria-selected="false" tabindex="-1">Démarche</button>
       </div>
     </div>
   </header>
@@ -699,12 +779,129 @@
         </div>
       </article>
     </section>
+
+    <!-- ================================================================
+         ONGLET 4 : DÉMARCHE
+         ================================================================ -->
+    <section class="panel" id="panel-demarche" role="tabpanel" aria-labelledby="tab-demarche" hidden>
+      <p class="intro">Cinq visuels pour la section « Une démarche en trois temps ». Aujourd'hui : un panneau blanc à trois colonnes,
+        grands numéros laiton et pastilles fléchées sur les filets, avec la phrase d'introduction à droite du titre.
+        Les textes du site sont repris tels quels, rien n'est ajouté.</p>
+
+      <!-- DÉMARCHE 1 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">1</span><h2>Frise horizontale</h2>
+          <p>Titre et introduction centrés, puis les trois étapes reliées par une ligne laiton, chacune marquée d'une pastille verte numérotée. Plus de panneau : la section respire et se lit comme un parcours. Sur mobile, la frise devient verticale.</p>
+        </div>
+        <div class="stage stage-x stage-sand">
+          <div class="d1-head">
+            <p class="eyebrow center">Démarche</p>
+            <h3 class="x-h2">Une démarche <em>en trois temps</em></h3>
+            <p class="x-txt">La technique est indispensable, mais l'accompagnement reste une affaire humaine&nbsp;: du temps, de l'écoute et des explications claires à chaque étape.</p>
+          </div>
+          <ol class="d1">
+            <li><span class="kicker">Comprendre</span><h4 class="x-h3">Diagnostic</h4><p class="x-txt">Un premier échange pour comprendre votre situation familiale, professionnelle et fiscale, puis une analyse complète de votre patrimoine.</p></li>
+            <li><span class="kicker">Recommander</span><h4 class="x-h3">Stratégie</h4><p class="x-txt">Des recommandations écrites et argumentées, avec leurs effets fiscaux chiffrés, leurs limites et les alternatives possibles.</p></li>
+            <li><span class="kicker">Accompagner</span><h4 class="x-h3">Coordination et suivi</h4><p class="x-txt">Un travail en lien avec votre notaire, votre avocat et votre banquier, et des points réguliers pour ajuster la stratégie quand la loi ou votre vie évoluent.</p></li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- DÉMARCHE 2 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">2</span><h2>Escalier ascendant</h2>
+          <p>Trois cartes décalées en hauteur : chaque étape monte d'une marche, l'idée de progression se voit avant de se lire. Titre et introduction gardent leur disposition actuelle.</p>
+        </div>
+        <div class="stage stage-x stage-sand">
+          <div class="d-head">
+            <div>
+              <p class="eyebrow">Démarche</p>
+              <h3 class="x-h2">Une démarche <em>en trois temps</em></h3>
+            </div>
+            <p class="x-txt">La technique est indispensable, mais l'accompagnement reste une affaire humaine&nbsp;: du temps, de l'écoute et des explications claires à chaque étape.</p>
+          </div>
+          <ol class="d2">
+            <li><span class="kicker">Comprendre</span><h4 class="x-h3">Diagnostic</h4><p class="x-txt">Un premier échange pour comprendre votre situation familiale, professionnelle et fiscale, puis une analyse complète de votre patrimoine.</p></li>
+            <li><span class="kicker">Recommander</span><h4 class="x-h3">Stratégie</h4><p class="x-txt">Des recommandations écrites et argumentées, avec leurs effets fiscaux chiffrés, leurs limites et les alternatives possibles.</p></li>
+            <li><span class="kicker">Accompagner</span><h4 class="x-h3">Coordination et suivi</h4><p class="x-txt">Un travail en lien avec votre notaire, votre avocat et votre banquier, et des points réguliers pour ajuster la stratégie quand la loi ou votre vie évoluent.</p></li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- DÉMARCHE 3 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">3</span><h2>Colonne et frise verticale</h2>
+          <p>Même logique que le Parcours : à gauche le titre, l'introduction en citation italique ; à droite les étapes empilées le long d'un fil laiton, chacune dans une carte blanche. Le texte se lit de haut en bas, sans colonnes étroites.</p>
+        </div>
+        <div class="stage stage-x stage-sand">
+          <div class="d3">
+            <div class="d3-side">
+              <p class="eyebrow">Démarche</p>
+              <h3 class="x-h2">Une démarche <em>en trois temps</em></h3>
+              <p class="x-lead">La technique est indispensable, mais l'accompagnement reste une affaire humaine&nbsp;: du temps, de l'écoute et des explications claires à chaque étape.</p>
+            </div>
+            <ol class="d3-steps">
+              <li><span class="kicker">Comprendre</span><div class="card"><h4 class="x-h3">Diagnostic</h4><p class="x-txt">Un premier échange pour comprendre votre situation familiale, professionnelle et fiscale, puis une analyse complète de votre patrimoine.</p></div></li>
+              <li><span class="kicker">Recommander</span><div class="card"><h4 class="x-h3">Stratégie</h4><p class="x-txt">Des recommandations écrites et argumentées, avec leurs effets fiscaux chiffrés, leurs limites et les alternatives possibles.</p></div></li>
+              <li><span class="kicker">Accompagner</span><div class="card"><h4 class="x-h3">Coordination et suivi</h4><p class="x-txt">Un travail en lien avec votre notaire, votre avocat et votre banquier, et des points réguliers pour ajuster la stratégie quand la loi ou votre vie évoluent.</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- DÉMARCHE 4 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">4</span><h2>Bande verte, numéros détourés</h2>
+          <p>La section passe sur le vert profond du hero, ce qui rythme la page entre Expertise et Parcours. Grands numéros en contour laiton, pastilles fléchées entre les étapes, comme aujourd'hui.</p>
+        </div>
+        <div class="stage stage-x stage-deep">
+          <div class="d-head">
+            <div>
+              <p class="eyebrow">Démarche</p>
+              <h3 class="x-h2">Une démarche <em>en trois temps</em></h3>
+            </div>
+            <p class="x-txt">La technique est indispensable, mais l'accompagnement reste une affaire humaine&nbsp;: du temps, de l'écoute et des explications claires à chaque étape.</p>
+          </div>
+          <ol class="d4">
+            <li><span class="kicker">Comprendre</span><h4 class="x-h3">Diagnostic</h4><p class="x-txt">Un premier échange pour comprendre votre situation familiale, professionnelle et fiscale, puis une analyse complète de votre patrimoine.</p></li>
+            <li><span class="kicker">Recommander</span><h4 class="x-h3">Stratégie</h4><p class="x-txt">Des recommandations écrites et argumentées, avec leurs effets fiscaux chiffrés, leurs limites et les alternatives possibles.</p></li>
+            <li><span class="kicker">Accompagner</span><h4 class="x-h3">Coordination et suivi</h4><p class="x-txt">Un travail en lien avec votre notaire, votre avocat et votre banquier, et des points réguliers pour ajuster la stratégie quand la loi ou votre vie évoluent.</p></li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- DÉMARCHE 5 -->
+      <article class="proto">
+        <div class="proto-head">
+          <span class="proto-num">5</span><h2>Les trois verbes en titre</h2>
+          <p>Approche typographique : « Comprendre → Recommander → Accompagner » devient la ligne forte, en grand Caslon sur un filet laiton. Diagnostic, Stratégie et Coordination passent en sous-titres numérotés. Pas de cadre, très éditorial.</p>
+        </div>
+        <div class="stage stage-x stage-sand">
+          <div class="d-head">
+            <div>
+              <p class="eyebrow">Démarche</p>
+              <h3 class="x-h2">Une démarche <em>en trois temps</em></h3>
+            </div>
+            <p class="x-txt">La technique est indispensable, mais l'accompagnement reste une affaire humaine&nbsp;: du temps, de l'écoute et des explications claires à chaque étape.</p>
+          </div>
+          <ol class="d5">
+            <li><p class="verb">Comprendre</p><h4 class="sub">Diagnostic</h4><p class="x-txt">Un premier échange pour comprendre votre situation familiale, professionnelle et fiscale, puis une analyse complète de votre patrimoine.</p></li>
+            <li><p class="verb">Recommander</p><h4 class="sub">Stratégie</h4><p class="x-txt">Des recommandations écrites et argumentées, avec leurs effets fiscaux chiffrés, leurs limites et les alternatives possibles.</p></li>
+            <li><p class="verb">Accompagner</p><h4 class="sub">Coordination et suivi</h4><p class="x-txt">Un travail en lien avec votre notaire, votre avocat et votre banquier, et des points réguliers pour ajuster la stratégie quand la loi ou votre vie évoluent.</p></li>
+          </ol>
+        </div>
+      </article>
+    </section>
   </main>
 
   <div style="height: 4rem"></div>
 
   <script>
-    // Onglets accessibles ; l'onglet ouvert est gardé dans l'adresse (#kpi, #presse, #expertise)
+    // Onglets accessibles ; l'onglet ouvert est gardé dans l'adresse (#kpi, #presse, #expertise, #demarche)
     const tabs = [...document.querySelectorAll('[role="tab"]')];
     function ouvrir(tab, focus) {
       tabs.forEach(t => {
